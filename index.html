@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hemodynamics Simulator – Log in</title>
+<style>
+body{font-family:system-ui,sans-serif;display:flex;justify-content:center;align-items:center;min-height:100vh;margin:0;background:#f4f6f8}
+.box{background:#fff;padding:28px;border-radius:12px;box-shadow:0 2px 12px #0002;width:300px;display:flex;flex-direction:column;gap:10px}
+input,select,button{font-size:16px;padding:10px;border-radius:8px;border:1px solid #bbb}
+button{cursor:pointer;background:#1f6feb;color:#fff;border:0}
+button.alt{background:#e6e9ed;color:#222}
+#msg{font-size:14px;color:#b8322a;min-height:18px}
+#reg{display:none;flex-direction:column;gap:10px}
+</style>
+</head>
+<body>
+<div class="box">
+  <h2 style="margin:0">Hemodynamics Simulator</h2>
+  <div id="reg">
+    <input id="fn" placeholder="Full name" autocomplete="name">
+    <input id="inst" placeholder="Institution">
+    <select id="spec">
+      <option value="">Specialty…</option>
+      <option>Anesthesiology</option><option>Critical care</option><option>Cardiology</option>
+      <option>Cardiac surgery</option><option>Emergency medicine</option><option>Internal medicine</option>
+      <option>Surgery</option><option>Nursing</option><option>Perfusion</option><option>Other</option>
+    </select>
+    <select id="lvl">
+      <option value="">Level of training…</option>
+      <option>Medical student</option><option>Resident</option><option>Fellow</option>
+      <option>Attending / faculty</option><option>CRNA</option><option>Nursing / CRNA student</option>
+      <option>Perfusionist / other clinician</option><option>Other</option>
+    </select>
+  </div>
+  <input id="e" type="email" placeholder="Email" autocomplete="username">
+  <input id="p" type="password" placeholder="Password (8+ characters)" autocomplete="current-password">
+  <button id="go">Log in</button>
+  <button id="su" class="alt">Create account</button>
+  <div id="msg"></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const sb = supabase.createClient('https://sdvxlrqszkbnkhwunqxu.supabase.co',
+  'sb_publishable_3C5mEBZhaQUIoxirgioqEg_phDH4_3R');
+const $ = id => document.getElementById(id);
+let signingUp = false;
+async function load(){
+  $('msg').textContent = 'Loading simulator…';
+  const {data, error} = await sb.storage.from('private').download('simulator.html');
+  if (error) { $('msg').textContent = error.message; return; }
+  const html = await data.text();
+  const f = document.createElement('iframe');
+  f.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;border:0;background:#000;z-index:99999';
+  f.srcdoc = html;
+  document.body.appendChild(f);
+}
+sb.auth.getSession().then(({data}) => { if (data.session) load(); });
+$('go').onclick = async () => {
+  if (signingUp) { signingUp = false; $('reg').style.display = 'none'; $('su').textContent = 'Create account'; $('go').textContent = 'Log in'; $('msg').textContent = ''; return; }
+  const {error} = await sb.auth.signInWithPassword({email:$('e').value, password:$('p').value});
+  if (error) $('msg').textContent = error.message; else load();
+};
+$('su').onclick = async () => {
+  if (!signingUp) { signingUp = true; $('reg').style.display = 'flex'; $('su').textContent = 'Submit'; $('go').textContent = 'Back to log in'; return; }
+  const m = {full_name:$('fn').value.trim(), institution:$('inst').value.trim(), specialty:$('spec').value, training_level:$('lvl').value};
+  if (!m.full_name || !m.institution || !m.specialty || !m.training_level) { $('msg').textContent = 'Please fill in all fields.'; return; }
+  const {data, error} = await sb.auth.signUp({email:$('e').value, password:$('p').value, options:{data:m, emailRedirectTo: location.origin + location.pathname}});
+  if (error) $('msg').textContent = error.message;
+  else if (data.session) load();
+  else $('msg').textContent = 'Check your email to confirm, then log in.';
+};
+</script>
+</body>
+</html>
