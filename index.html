@@ -108,7 +108,7 @@ $('su').onclick = async () => {
   else $('msg').textContent = 'Check your email to confirm, then log in.';
 };
 
-/* Background: scrolling ECG, arterial line and pleth traces */
+/* Background: scrolling ECG, arterial line and CVP traces */
 (function(){
   const c = $('bg'), ctx = c.getContext('2d');
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -122,12 +122,29 @@ $('su').onclick = async () => {
   size(); addEventListener('resize', size);
   const g = (t,m,s) => Math.exp(-Math.pow((t-m)/s,2));
   const ecg = t => 0.12*g(t,.10,.035) - 0.12*g(t,.185,.010) + 1.0*g(t,.21,.011) - 0.22*g(t,.235,.012) + 0.28*g(t,.42,.05);
-  const art = t => 0.95*g(t,.16,.07) + 0.30*g(t,.46,.07) + 0.15*g(t,.30,.10);
-  const ple = t => 0.9*g(t,.22,.11) + 0.22*g(t,.52,.10);
+  /* Periodic Catmull-Rom lookup from [phase, value] knots (phase 0..1) */
+  const lut = (k, n=1024) => {
+    const m = k.length, out = new Float32Array(n);
+    const P = i => { const j = ((i % m) + m) % m, w = Math.floor(i / m); return [k[j][0] + w, k[j][1]]; };
+    for (let s=0; s<n; s++){
+      const u = s/n; let i = 0;
+      while (i < m-1 && k[i+1][0] <= u) i++;
+      const p0=P(i-1), p1=P(i), p2=P(i+1), p3=P(i+2);
+      const t = (u - p1[0]) / (p2[0] - p1[0]), t2=t*t, t3=t2*t;
+      out[s] = .5*((2*p1[1]) + (-p0[1]+p2[1])*t + (2*p0[1]-5*p1[1]+4*p2[1]-p3[1])*t2 + (-p0[1]+3*p1[1]-3*p2[1]+p3[1])*t3);
+    }
+    return ph => { const x = (((ph % 1) + 1) % 1) * n, i = Math.floor(x), f = x - i; return out[i]*(1-f) + out[(i+1)%n]*f; };
+  };
+  /* Arterial line: steep upstroke, anacrotic shoulder, systolic peak, incisura, dicrotic wave, diastolic runoff (time from upstroke) */
+  const artL = lut([[0,.02],[.02,.04],[.045,.58],[.07,.84],[.095,.97],[.125,1],[.17,.95],[.2,.85],[.235,.70],[.25,.66],[.285,.735],[.33,.70],[.42,.55],[.55,.38],[.70,.22],[.85,.10]]);
+  const art = t => artL(t - .27);
+  /* CVP: a (after P), c, x descent, v (end of T), y descent */
+  const cvpL = lut([[0,.32],[.07,.36],[.12,.50],[.17,.88],[.205,1],[.24,.80],[.262,.84],[.29,.62],[.34,.22],[.39,.34],[.45,.68],[.50,.80],[.545,.78],[.58,.50],[.63,.30],[.70,.33],[.82,.36],[.92,.34]]);
+  const cvp = t => cvpL(t);
   const traces = [
     {fn:ecg, color:'25,230,160', y:.22, amp:.075, beat:260, speed:90},
     {fn:art, color:'255,90,90',  y:.50, amp:.085, beat:260, speed:90},
-    {fn:ple, color:'80,190,255', y:.78, amp:.07,  beat:260, speed:90}
+    {fn:cvp, color:'80,190,255', y:.78, amp:.055, beat:260, speed:90}
   ];
   let start = performance.now();
   function draw(now){
