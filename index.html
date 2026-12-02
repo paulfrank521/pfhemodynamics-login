@@ -32,6 +32,7 @@ button.alt:hover{background:#12292d}
 body.signup #go{background:transparent;color:#a9c8ca;border:1px solid #2a4f53;filter:none}
 body.signup #su{background:linear-gradient(135deg,#14c99a,#1a8fd9);color:#03141a;border:0}
 body.signup #su:hover{filter:brightness(1.1)}
+#fp{font-size:14px;color:#a9c8ca;text-align:center;text-decoration:underline;cursor:pointer;margin-top:-4px}body.signup #fp,body.recover #fp,body.recover #su,body.recover #e{display:none}
 #msg{font-size:14px;color:#ff7b72;min-height:18px;text-align:center}
 #reg{display:none;flex-direction:column;gap:12px}
 .foot{margin-top:16px;text-align:center;font-size:12px;color:#4f7276}
@@ -70,6 +71,7 @@ body.signup #su:hover{filter:brightness(1.1)}
     <input id="p" type="password" placeholder="Password (8+ characters)" autocomplete="current-password">
     <button id="go">Log in</button>
     <button id="su" class="alt">Create account</button>
+    <a id="fp" role="button" tabindex="0">Forgot password?</a>
     <div id="msg"></div>
   </div>
   <div class="foot">© 2026 Paul Frank MD</div>
@@ -92,8 +94,26 @@ async function load(){
   document.body.appendChild(f);
   animating = false;
 }
-sb.auth.getSession().then(({data}) => { if (data.session) load(); });
+let recovering = /type=recovery/.test(location.hash + location.search);
+function recoverUI(){ recovering = true; document.body.classList.add('recover'); $('p').value = ''; $('p').placeholder = 'New password (8+ characters)'; $('p').autocomplete = 'new-password'; $('go').textContent = 'Set new password'; $('msg').style.color = ''; $('msg').textContent = 'Enter a new password.'; }
+if (recovering) recoverUI();
+sb.auth.onAuthStateChange(ev => { if (ev === 'PASSWORD_RECOVERY') recoverUI(); });
+sb.auth.getSession().then(({data}) => { if (data.session && !recovering) load(); });
+$('fp').onclick = async () => {
+  const email = $('e').value.trim();
+  if (!email) { $('msg').style.color = ''; $('msg').textContent = 'Enter your email above, then tap Forgot password.'; return; }
+  const {error} = await sb.auth.resetPasswordForEmail(email, {redirectTo: location.origin + location.pathname});
+  $('msg').style.color = error ? '' : '#7ee0a0';
+  $('msg').textContent = error ? error.message : 'If that email has an account, a reset link is on its way.';
+};
+$('fp').onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('fp').click(); } };
 $('go').onclick = async () => {
+  if (recovering) {
+    if ($('p').value.length < 8) { $('msg').textContent = 'Password must be at least 8 characters.'; return; }
+    const {error} = await sb.auth.updateUser({password:$('p').value});
+    if (error) { $('msg').textContent = error.message; return; }
+    recovering = false; history.replaceState(null, '', location.pathname); document.body.classList.remove('recover'); load(); return;
+  }
   if (signingUp) { signingUp = false; document.body.classList.remove('signup'); $('reg').style.display = 'none'; $('su').textContent = 'Create account'; $('go').textContent = 'Log in'; $('msg').textContent = ''; return; }
   const {error} = await sb.auth.signInWithPassword({email:$('e').value, password:$('p').value});
   if (error) $('msg').textContent = error.message; else load();
