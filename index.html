@@ -51,6 +51,13 @@ body.signup #su:hover{filter:brightness(1.1)}
 .about p{margin:0 0 8px}
 .about ul{margin:0;padding-left:18px}
 .about li{margin:3px 0}
+#ctOpen{color:#7fa3a6;text-decoration:underline;cursor:pointer}
+#ctModal{display:none;position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.65);align-items:center;justify-content:center;padding:16px}#ctModal.show{display:flex}
+#ctModal .cb{background:#0a1418;border:1px solid #1d3a3a;border-radius:16px;width:100%;max-width:400px;padding:22px;display:flex;flex-direction:column;gap:10px}
+#ctModal h3{margin:0;font-size:18px}#ctModal .s{font-size:13px;color:#7fa3a6}
+#ctModal input,#ctModal textarea{font:inherit;font-size:15px;padding:11px 13px;border:1px solid #1d3a3a;border-radius:10px;background:#061015;color:#e8f1f2;width:100%;box-sizing:border-box}
+#ctModal textarea{min-height:130px;resize:vertical}#ctModal .r{display:flex;gap:10px}#ctModal .r button{flex:1;font:inherit;font-size:15px;padding:11px;border-radius:10px;cursor:pointer;border:1px solid #1d3a3a;background:transparent;color:#e8f1f2}
+#ctSend{background:linear-gradient(90deg,#14c99a,#1a8fd9)!important;border:0!important;color:#04121a!important;font-weight:600}#ctSend:disabled{opacity:.6}#ctMsg{font-size:13px;color:#a9c8ca;min-height:1.2em}#ctHp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 </style>
 </head>
 <body>
@@ -105,7 +112,8 @@ body.signup #su:hover{filter:brightness(1.1)}
       <li>Goals and feedback for every case, plus a history of your performance</li>
     </ul>
   </section>
-  <div class="foot">© 2026 Paul Frank MD</div>
+  <div class="foot"><a id="ctOpen" role="button" tabindex="0">Contact us</a> · © 2026 Paul Frank MD</div>
+<div id="ctModal"><div class="cb" role="dialog" aria-label="Contact us"><h3>Contact us</h3><div class="s">Questions, access problems, bug reports or suggestions. We reply by email.</div><input id="ctName" placeholder="Name" maxlength="200"><input id="ctEmail" type="email" placeholder="Email" maxlength="200"><input id="ctHp" tabindex="-1" autocomplete="off" aria-hidden="true" placeholder="Website"><textarea id="ctText" placeholder="Message" maxlength="5000"></textarea><div id="ctMsg"></div><div class="r"><button id="ctCancel" type="button">Cancel</button><button id="ctSend" type="button">Send</button></div></div></div>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -225,6 +233,18 @@ $('su').onclick = async () => {
   }
   requestAnimationFrame(draw);
 })();
+</script>
+<script>
+(function(){const $=id=>document.getElementById(id),m=$('ctModal'),msg=$('ctMsg'),b=$('ctSend');
+const open=()=>{msg.textContent='';b.disabled=false;b.textContent='Send';if(!$('ctEmail').value&&$('e'))$('ctEmail').value=$('e').value;m.classList.add('show');setTimeout(()=>$('ctName').focus(),50)};
+$('ctOpen').onclick=open;$('ctOpen').onkeydown=e=>{if(e.key==='Enter')open()};
+$('ctCancel').onclick=()=>m.classList.remove('show');m.onclick=e=>{if(e.target===m)m.classList.remove('show')};
+b.onclick=async()=>{if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($('ctEmail').value.trim())){msg.textContent='Please enter a valid email address.';return}
+ if($('ctText').value.trim().length<5){msg.textContent='Please enter a message.';return}
+ b.disabled=true;b.textContent='Sending…';msg.textContent='';
+ const r=await sb.rpc('send_contact',{p_name:$('ctName').value,p_email:$('ctEmail').value,p_message:$('ctText').value,p_hp:$('ctHp').value,p_context:{page:'login',ua:navigator.userAgent.slice(0,200)}});
+ if(r.error){msg.textContent=r.error.message||'Could not send. Please try again.';b.disabled=false;b.textContent='Send';return}
+ msg.textContent='Thanks — your message was sent.';b.textContent='Sent';$('ctText').value='';setTimeout(()=>m.classList.remove('show'),1800)}})();
 </script>
 </body>
 </html>
