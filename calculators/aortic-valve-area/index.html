@@ -21,11 +21,7 @@
 <div class="two">
 <section class="card" aria-label="Inputs">
 <h2>Echo measurements</h2>
-<div class="grid"><label class="f"><span class="l"><span>LVOT diameter</span><i>cm</i></span><input type="number" inputmode="decimal" step="any" min="0" data-k="lvotd" placeholder="e.g. 2.0" autocomplete="off"></label><label class="f"><span class="l"><span>LVOT VTI</span><i>cm</i></span><input type="number" inputmode="decimal" step="any" min="0" data-k="vtilvot" placeholder="e.g. 20" autocomplete="off"></label><label class="f"><span class="l"><span>Aortic valve VTI</span><i>cm</i></span><input type="number" inputmode="decimal" step="any" min="0" data-k="vtiav" placeholder="e.g. 80" autocomplete="off"></label><label class="f"><span class="l"><span>Mean gradient</span><i>mmHg</i><em>optional</em></span><input type="number" inputmode="decimal" step="any" min="0" data-k="mg" placeholder="e.g. 45" autocomplete="off"></label><label class="f"><span class="l"><span>Peak velocity (Vmax)</span><i>m/s</i><em>optional</em></span><input type="number" inputmode="decimal" step="any" min="0" data-k="vmax" placeholder="e.g. 4.2" autocomplete="off"></label></div>
-<h2>Body size</h2>
-<div class="grid"><div class="f"><span class="l"><span>Height</span><em>optional</em></span><span class="combo"><input type="number" inputmode="decimal" step="any" min="0" data-k="ht" placeholder="e.g. 175" autocomplete="off" aria-label="Height"><select data-k="htu" aria-label="Height unit"><option value="cm" selected>cm</option><option value="in">in</option></select></span><small>Optional: gives AVA index and stroke volume index.</small></div><div class="f"><span class="l"><span>Weight</span><em>optional</em></span><span class="combo"><input type="number" inputmode="decimal" step="any" min="0" data-k="wt" placeholder="e.g. 80" autocomplete="off" aria-label="Weight"><select data-k="wtu" aria-label="Weight unit"><option value="kg" selected>kg</option><option value="lb">lb</option></select></span></div></div>
-<h2>Catheterization (optional)</h2>
-<div class="grid"><label class="f"><span class="l"><span>Cardiac output</span><i>L/min</i><em>optional</em></span><input type="number" inputmode="decimal" step="any" min="0" data-k="co" placeholder="e.g. 4.5" autocomplete="off"><small>With a gradient, gives the Hakki estimate.</small></label><label class="f"><span class="l"><span>Mean or peak-to-peak gradient</span><i>mmHg</i><em>optional</em></span><input type="number" inputmode="decimal" step="any" min="0" data-k="grad" placeholder="e.g. 40" autocomplete="off"></label></div>
+<div class="grid"><label class="f"><span class="l"><span>LVOT diameter</span><i>cm</i></span><input type="number" inputmode="decimal" step="any" min="0" data-k="lvotd" placeholder="e.g. 2.0" autocomplete="off"></label><label class="f"><span class="l"><span>LVOT VTI</span><i>cm</i></span><input type="number" inputmode="decimal" step="any" min="0" data-k="vtilvot" placeholder="e.g. 20" autocomplete="off"></label><label class="f"><span class="l"><span>Aortic valve VTI</span><i>cm</i></span><input type="number" inputmode="decimal" step="any" min="0" data-k="vtiav" placeholder="e.g. 80" autocomplete="off"></label></div>
 <div class="acts"><button class="btn" id="clear" type="button">Clear</button></div>
 </section>
 <section class="card" aria-live="polite"><h2>Results</h2><div id="out"></div><p id="msg"></p><div class="acts"><button class="btn" id="copy" type="button">Copy results</button></div></section>
@@ -53,7 +49,7 @@ Calc.init({compute:function(v){
   var I=Calc.isNum,b=Calc.body(v),rows=[],m=[];
   var hasEcho=I(v.lvotd)&&I(v.vtilvot)&&I(v.vtiav)&&v.vtiav>0&&v.lvotd>0;
   var hasCath=I(v.co)&&I(v.grad)&&v.grad>0;
-  if(!hasEcho&&!hasCath)return{need:'Enter LVOT diameter, LVOT VTI and aortic valve VTI (or cardiac output and gradient for the cath estimate).'};
+  if(!hasEcho&&!hasCath)return{need:'Enter LVOT diameter, LVOT VTI and aortic valve VTI.'};
   var ava,svi,cta='';
   if(hasEcho){
     var area=Math.PI*Math.pow(v.lvotd/2,2),sv=area*v.vtilvot,dvi=v.vtilvot/v.vtiav;

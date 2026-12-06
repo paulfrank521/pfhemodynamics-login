@@ -21,9 +21,9 @@
 <div class="two">
 <section class="card" aria-label="Inputs">
 <h2>Pressures</h2>
-<div class="grid"><label class="f"><span class="l"><span>Mean arterial pressure (MAP)</span><i>mmHg</i></span><input type="number" inputmode="decimal" step="any" min="0" data-k="map" placeholder="e.g. 70" autocomplete="off"></label><label class="f"><span class="l"><span>Systolic BP</span><i>mmHg</i><em>optional</em></span><input type="number" inputmode="decimal" step="any" min="0" data-k="sbp" placeholder="e.g. 110" autocomplete="off"><small>Only used to estimate MAP if MAP is blank.</small></label><label class="f"><span class="l"><span>Diastolic BP</span><i>mmHg</i><em>optional</em></span><input type="number" inputmode="decimal" step="any" min="0" data-k="dbp" placeholder="e.g. 60" autocomplete="off"></label><label class="f"><span class="l"><span>Central venous pressure (CVP)</span><i>mmHg</i></span><input type="number" inputmode="decimal" step="any" min="0" data-k="cvp" placeholder="e.g. 8" autocomplete="off"></label></div>
+<div class="grid"><label class="f"><span class="l"><span>Mean arterial pressure (MAP)</span><i>mmHg</i></span><input type="number" inputmode="decimal" step="any" min="0" data-k="map" placeholder="e.g. 70" autocomplete="off"></label><label class="f"><span class="l"><span>Central venous pressure (CVP)</span><i>mmHg</i></span><input type="number" inputmode="decimal" step="any" min="0" data-k="cvp" placeholder="e.g. 8" autocomplete="off"></label></div>
 <h2>Flow</h2>
-<div class="grid"><label class="f"><span class="l"><span>Cardiac output (CO)</span><i>L/min</i></span><input type="number" inputmode="decimal" step="any" min="0" data-k="co" placeholder="e.g. 5.0" autocomplete="off"></label><div class="f"><span class="l"><span>Height</span><em>optional</em></span><span class="combo"><input type="number" inputmode="decimal" step="any" min="0" data-k="ht" placeholder="e.g. 175" autocomplete="off" aria-label="Height"><select data-k="htu" aria-label="Height unit"><option value="cm" selected>cm</option><option value="in">in</option></select></span><small>Optional: gives SVRI and cardiac index.</small></div><div class="f"><span class="l"><span>Weight</span><em>optional</em></span><span class="combo"><input type="number" inputmode="decimal" step="any" min="0" data-k="wt" placeholder="e.g. 80" autocomplete="off" aria-label="Weight"><select data-k="wtu" aria-label="Weight unit"><option value="kg" selected>kg</option><option value="lb">lb</option></select></span></div></div>
+<div class="grid"><label class="f"><span class="l"><span>Cardiac output (CO)</span><i>L/min</i></span><input type="number" inputmode="decimal" step="any" min="0" data-k="co" placeholder="e.g. 5.0" autocomplete="off"></label></div>
 <div class="acts"><button class="btn" id="clear" type="button">Clear</button></div>
 </section>
 <section class="card" aria-live="polite"><h2>Results</h2><div id="out"></div><p id="msg"></p><div class="acts"><button class="btn" id="copy" type="button">Copy results</button></div></section>
@@ -53,7 +53,7 @@
 Calc.init({compute:function(v){
   var I=Calc.isNum,map=v.map;
   if(!I(map)&&I(v.sbp)&&I(v.dbp))map=v.dbp+(v.sbp-v.dbp)/3;
-  if(!I(map)||!I(v.cvp)||!I(v.co)||v.co<=0)return{need:'Enter MAP (or systolic and diastolic BP), CVP and cardiac output.'};
+  if(!I(map)||!I(v.cvp)||!I(v.co)||v.co<=0)return{need:'Enter MAP, CVP and cardiac output.'};
   if(map<=v.cvp)return{need:'MAP must be higher than CVP.'};
   var b=Calc.body(v),wu=(map-v.cvp)/v.co,svr=wu*80,rows=[];
   rows.push({label:'SVR',val:svr,unit:'dyn·s·cm⁻⁵',dec:0,range:[800,1200],primary:true});

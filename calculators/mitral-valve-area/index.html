@@ -22,8 +22,6 @@
 <section class="card" aria-label="Inputs">
 <h2>Echo</h2>
 <div class="grid"><label class="f"><span class="l"><span>Pressure half-time (PHT)</span><i>ms</i></span><input type="number" inputmode="decimal" step="any" min="0" data-k="pht" placeholder="e.g. 220" autocomplete="off"></label></div>
-<h2>Catheterization (optional)</h2>
-<div class="grid"><label class="f"><span class="l"><span>Cardiac output</span><i>L/min</i><em>optional</em></span><input type="number" inputmode="decimal" step="any" min="0" data-k="co" placeholder="e.g. 4.5" autocomplete="off"></label><label class="f"><span class="l"><span>Mean transmitral gradient</span><i>mmHg</i><em>optional</em></span><input type="number" inputmode="decimal" step="any" min="0" data-k="mg" placeholder="e.g. 10" autocomplete="off"></label></div>
 <div class="acts"><button class="btn" id="clear" type="button">Clear</button></div>
 </section>
 <section class="card" aria-live="polite"><h2>Results</h2><div id="out"></div><p id="msg"></p><div class="acts"><button class="btn" id="copy" type="button">Copy results</button></div></section>
@@ -50,7 +48,7 @@
 Calc.init({compute:function(v){
   var I=Calc.isNum,rows=[],cta='';
   var hasP=I(v.pht)&&v.pht>0,hasC=I(v.co)&&v.co>0&&I(v.mg)&&v.mg>0;
-  if(!hasP&&!hasC)return{need:'Enter the pressure half-time, or cardiac output and mean gradient.'};
+  if(!hasP&&!hasC)return{need:'Enter the pressure half-time.'};
   function flag(a){return a<=1?{t:'Very severe',c:'bad'}:a<=1.5?{t:'Severe',c:'bad'}:a<4?{t:'Mild–moderate',c:'warn'}:{t:'Normal',c:'ok'}}
   if(hasP){var a=220/v.pht;rows.push({label:'Mitral valve area (PHT)',sub:'220 ÷ PHT',val:a,unit:'cm²',dec:2,flag:flag(a),primary:true,normTxt:'4.0–6.0'});if(a<=1.5)cta='Mitral stenosis is poorly tolerated with fast rates and atrial fibrillation. The simulator has mitral stenosis cases, including pregnancy and the nitric oxide trap.'}
   if(hasC){var h=v.co/Math.sqrt(v.mg);rows.push({label:'Mitral valve area (Hakki, cath)',sub:'CO ÷ √gradient',val:h,unit:'cm²',dec:2,flag:flag(h),primary:!hasP,normTxt:'4.0–6.0'});}

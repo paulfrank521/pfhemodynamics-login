@@ -13,7 +13,9 @@ LASTMOD = '2026-12-06'
 
 
 def f(k, label, unit='', ph='', opt=False, hint='', val=''):
-    o = '<em>optional</em>' if opt else ''
+    if opt:
+        return ''
+    o = '' if opt else ''
     u = '<i>%s</i>' % unit if unit else ''
     h = '<small>%s</small>' % hint if hint else ''
     v = ' value="%s"' % val if val != '' else ''
@@ -22,12 +24,14 @@ def f(k, label, unit='', ph='', opt=False, hint='', val=''):
             % (label, u, o, k, ph, v, h))
 
 
-def body_fields(hint='Used for body surface area (Mosteller) and indexed values.'):
-    return ('<div class="f"><span class="l"><span>Height</span><em>optional</em></span><span class="combo">'
+def body_fields(hint='Used for body surface area (Mosteller) and indexed values.', keep=False):
+    if not keep:
+        return ''
+    return ('<div class="f"><span class="l"><span>Height</span></span><span class="combo">'
             '<input type="number" inputmode="decimal" step="any" min="0" data-k="ht" placeholder="e.g. 175" autocomplete="off" aria-label="Height">'
             '<select data-k="htu" aria-label="Height unit"><option value="cm" selected>cm</option><option value="in">in</option></select></span>'
             '<small>%s</small></div>'
-            '<div class="f"><span class="l"><span>Weight</span><em>optional</em></span><span class="combo">'
+            '<div class="f"><span class="l"><span>Weight</span></span><span class="combo">'
             '<input type="number" inputmode="decimal" step="any" min="0" data-k="wt" placeholder="e.g. 80" autocomplete="off" aria-label="Weight">'
             '<select data-k="wtu" aria-label="Weight unit"><option value="kg" selected>kg</option><option value="lb">lb</option></select></span></div>'
             % hint)
@@ -52,7 +56,7 @@ dict(
 Calc.init({compute:function(v){
   var I=Calc.isNum,map=v.map;
   if(!I(map)&&I(v.sbp)&&I(v.dbp))map=v.dbp+(v.sbp-v.dbp)/3;
-  if(!I(map)||!I(v.cvp)||!I(v.co)||v.co<=0)return{need:'Enter MAP (or systolic and diastolic BP), CVP and cardiac output.'};
+  if(!I(map)||!I(v.cvp)||!I(v.co)||v.co<=0)return{need:'Enter MAP, CVP and cardiac output.'};
   if(map<=v.cvp)return{need:'MAP must be higher than CVP.'};
   var b=Calc.body(v),wu=(map-v.cvp)/v.co,svr=wu*80,rows=[];
   rows.push({label:'SVR',val:svr,unit:'dyn·s·cm⁻⁵',dec:0,range:[800,1200],primary:true});
@@ -126,7 +130,7 @@ dict(
                               f('svo2', 'Mixed venous O₂ saturation (SvO₂)', '%', 'e.g. 68', False, 'Pulmonary artery blood.'),
                               f('pao2', 'PaO₂', 'mmHg', 'e.g. 100', True, 'Adds the small dissolved O₂ term.'),
                               f('pvo2', 'Mixed venous PO₂', 'mmHg', 'e.g. 38', True)]),
-         ('Oxygen consumption', [f('vo2', 'Measured VO₂', 'mL/min', 'e.g. 250', True, 'If blank, VO₂ index × BSA is used.'),
+         ('Oxygen consumption', [f('vo2', 'Measured VO₂', 'mL/min', 'e.g. 250'),
                                  f('vo2i', 'Assumed VO₂ index', 'mL/min/m²', '125', True, 'Commonly 125 mL/min/m².', '125'),
                                  body_fields('Needed for the assumed VO₂ and for cardiac index.')])],
  js=r"""
@@ -140,7 +144,7 @@ Calc.init({compute:function(v){
   var vo2,src;
   if(I(v.vo2)&&v.vo2>0){vo2=v.vo2;src='measured'}
   else if(I(b.bsa)&&I(v.vo2i)&&v.vo2i>0){vo2=v.vo2i*b.bsa;src='assumed ('+v.vo2i+' mL/min/m² × BSA)'}
-  else return{need:'Enter measured VO₂, or height and weight to use an assumed VO₂ index.'};
+  else return{need:'Enter measured VO₂.'};
   var co=vo2/(d*10),rows=[];
   rows.push({label:'Cardiac output',val:co,unit:'L/min',dec:2,range:[4,8],primary:true});
   if(I(b.bsa))rows.push({label:'Cardiac index',val:co/b.bsa,unit:'L/min/m²',dec:2,range:[2.5,4]});
@@ -173,9 +177,9 @@ dict(
  groups=[('Saturations (%)', [f('sao2', 'Systemic arterial (SaO₂)', '%', 'e.g. 97'),
                                f('pa', 'Pulmonary artery (SpaO₂)', '%', 'e.g. 82'),
                                f('pv', 'Pulmonary vein (SpvO₂)', '%', 'e.g. 98', True, 'If blank: SaO₂ when ≥95%, otherwise 98%.')]),
-         ('Mixed venous saturation', [f('svc', 'SVC saturation', '%', 'e.g. 70', True, 'With IVC, gives mixed venous by the Flamm formula.'),
-                                      f('ivc', 'IVC saturation', '%', 'e.g. 78', True),
-                                      f('mv', 'Mixed venous (SmvO₂)', '%', 'e.g. 72', True, 'Used when SVC and IVC are blank.'),
+         ('Mixed venous saturation', [f('svc', 'SVC saturation', '%', 'e.g. 70'),
+                                      f('ivc', 'IVC saturation', '%', 'e.g. 78'),
+                                      f('mv', 'Mixed venous (SmvO₂), or use SVC + IVC', '%', 'e.g. 72'),
                                       f('qs', 'Systemic flow (Qs)', 'L/min', 'e.g. 5.0', True, 'Gives pulmonary flow and shunt flow.')])],
  js=r"""
 Calc.init({compute:function(v){
@@ -228,7 +232,7 @@ Calc.init({compute:function(v){
   var I=Calc.isNum,b=Calc.body(v),rows=[],m=[];
   var hasEcho=I(v.lvotd)&&I(v.vtilvot)&&I(v.vtiav)&&v.vtiav>0&&v.lvotd>0;
   var hasCath=I(v.co)&&I(v.grad)&&v.grad>0;
-  if(!hasEcho&&!hasCath)return{need:'Enter LVOT diameter, LVOT VTI and aortic valve VTI (or cardiac output and gradient for the cath estimate).'};
+  if(!hasEcho&&!hasCath)return{need:'Enter LVOT diameter, LVOT VTI and aortic valve VTI.'};
   var ava,svi,cta='';
   if(hasEcho){
     var area=Math.PI*Math.pow(v.lvotd/2,2),sv=area*v.vtilvot,dvi=v.vtilvot/v.vtiav;
@@ -275,7 +279,7 @@ dict(
 Calc.init({compute:function(v){
   var I=Calc.isNum,rows=[],cta='';
   var hasP=I(v.pht)&&v.pht>0,hasC=I(v.co)&&v.co>0&&I(v.mg)&&v.mg>0;
-  if(!hasP&&!hasC)return{need:'Enter the pressure half-time, or cardiac output and mean gradient.'};
+  if(!hasP&&!hasC)return{need:'Enter the pressure half-time.'};
   function flag(a){return a<=1?{t:'Very severe',c:'bad'}:a<=1.5?{t:'Severe',c:'bad'}:a<4?{t:'Mild–moderate',c:'warn'}:{t:'Normal',c:'ok'}}
   if(hasP){var a=220/v.pht;rows.push({label:'Mitral valve area (PHT)',sub:'220 ÷ PHT',val:a,unit:'cm²',dec:2,flag:flag(a),primary:true,normTxt:'4.0–6.0'});if(a<=1.5)cta='Mitral stenosis is poorly tolerated with fast rates and atrial fibrillation. The simulator has mitral stenosis cases, including pregnancy and the nitric oxide trap.'}
   if(hasC){var h=v.co/Math.sqrt(v.mg);rows.push({label:'Mitral valve area (Hakki, cath)',sub:'CO ÷ √gradient',val:h,unit:'cm²',dec:2,flag:flag(h),primary:!hasP,normTxt:'4.0–6.0'});}
@@ -342,12 +346,12 @@ dict(
  h1='BSA, Cardiac Index and Stroke Volume Calculator',
  desc='Free calculator for body surface area (Mosteller and DuBois), cardiac index, stroke volume, stroke volume index, MAP, pulse pressure and cardiac power output.',
  lead='Index cardiac output to body size and derive stroke volume, MAP, pulse pressure and cardiac power output in one place.',
- groups=[('Body size', [body_fields('Used for body surface area.')]),
-         ('Hemodynamics', [f('co', 'Cardiac output (CO)', 'L/min', 'e.g. 5.0', True),
-                            f('hr', 'Heart rate', 'bpm', 'e.g. 75', True),
-                            f('sbp', 'Systolic BP', 'mmHg', 'e.g. 120', True),
-                            f('dbp', 'Diastolic BP', 'mmHg', 'e.g. 70', True),
-                            f('map', 'MAP', 'mmHg', 'e.g. 85', True, 'If blank, estimated from systolic and diastolic.')])],
+ groups=[('Body size', [body_fields('Used for body surface area.', keep=True)]),
+         ('Hemodynamics', [f('co', 'Cardiac output (CO)', 'L/min', 'e.g. 5.0'),
+                            f('hr', 'Heart rate', 'bpm', 'e.g. 75'),
+                            f('sbp', 'Systolic BP', 'mmHg', 'e.g. 120'),
+                            f('dbp', 'Diastolic BP', 'mmHg', 'e.g. 70'),
+                            f('map', 'MAP', 'mmHg', 'e.g. 85')])],
  js=r"""
 Calc.init({compute:function(v){
   var I=Calc.isNum,b=Calc.body(v),rows=[],map=v.map,msg='';
@@ -439,6 +443,9 @@ def build_page(p):
     h += '<h1>%s</h1>\n<p class="lead">%s</p>\n' % (p['h1'], p['lead'])
     h += '<div class="two">\n<section class="card" aria-label="Inputs">\n'
     for title, fields in p['groups']:
+        fields = [x for x in fields if x]
+        if not fields:
+            continue
         h += '<h2>%s</h2>\n<div class="grid">%s</div>\n' % (title, ''.join(fields))
     h += '<div class="acts"><button class="btn" id="clear" type="button">Clear</button></div>\n</section>\n'
     h += ('<section class="card" aria-live="polite"><h2>Results</h2><div id="out"></div><p id="msg"></p>'
