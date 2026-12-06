@@ -15,23 +15,22 @@ LASTMOD = '2026-12-06'
 def f(k, label, unit='', ph='', opt=False, hint='', val=''):
     if opt:
         return ''
-    o = '' if opt else ''
-    u = '<i>%s</i>' % unit if unit else ''
-    h = '<small>%s</small>' % hint if hint else ''
     v = ' value="%s"' % val if val != '' else ''
-    return ('<label class="f"><span class="l"><span>%s</span>%s%s</span>'
-            '<input type="number" inputmode="decimal" step="any" min="0" data-k="%s" placeholder="%s" autocomplete="off"%s>%s</label>'
-            % (label, u, o, k, ph, v, h))
+    pad = ' style="padding-right:%dpx"' % (18 + 8 * len(unit)) if unit else ''
+    u = '<i>%s</i>' % unit if unit else ''
+    return ('<label class="f"><span class="l">%s</span><span class="inp">'
+            '<input type="number" inputmode="decimal" step="any" min="0" data-k="%s" placeholder="%s" autocomplete="off"%s%s>%s</span></label>'
+            % (label, k, ph, v, pad, u))
 
 
 def body_fields(hint='Used for body surface area (Mosteller) and indexed values.', keep=False):
     if not keep:
         return ''
-    return ('<div class="f"><span class="l"><span>Height</span></span><span class="combo">'
+    return ('<div class="f"><span class="l">Height</span><span class="combo">'
             '<input type="number" inputmode="decimal" step="any" min="0" data-k="ht" placeholder="e.g. 175" autocomplete="off" aria-label="Height">'
             '<select data-k="htu" aria-label="Height unit"><option value="cm" selected>cm</option><option value="in">in</option></select></span>'
             '<small>%s</small></div>'
-            '<div class="f"><span class="l"><span>Weight</span></span><span class="combo">'
+            '<div class="f"><span class="l">Weight</span><span class="combo">'
             '<input type="number" inputmode="decimal" step="any" min="0" data-k="wt" placeholder="e.g. 80" autocomplete="off" aria-label="Weight">'
             '<select data-k="wtu" aria-label="Weight unit"><option value="kg" selected>kg</option><option value="lb">lb</option></select></span></div>'
             % hint)

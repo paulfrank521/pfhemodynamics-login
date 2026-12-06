@@ -105,6 +105,31 @@ input,select{padding:8px 10px;border-radius:8px}
 .sub{padding:10px 14px}.sub h2{margin-bottom:4px}.sub p{margin:0 0 6px;font-size:13px}
 .disc{margin-top:12px}
 @media(max-width:560px){h1{font-size:21px}.wrap{padding:8px 12px 24px}.card{padding:10px 12px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.f .l em{display:none}.f .l{flex-wrap:wrap;gap:0 6px}.combo select{width:62px}.top nav{display:none}}
+
+/* visual polish + alignment */
+body{background:radial-gradient(ellipse 80% 40% at 50% -5%,#0f3a3c 0,transparent 70%),radial-gradient(ellipse at bottom right,#0a1d33 0,transparent 60%) fixed,#04080c}
+h1{background:linear-gradient(90deg,#fff,#9fe9d3);-webkit-background-clip:text;background-clip:text;color:transparent}
+.card{position:relative;background:linear-gradient(160deg,#0f1f26e6,#09141bf2);border:1px solid #1f4448;box-shadow:0 8px 28px -14px #000,inset 0 1px 0 #ffffff0a}
+.card h2{display:flex;align-items:center;gap:8px;color:var(--mut2)}
+.card h2::before{content:'';width:4px;height:14px;border-radius:2px;background:linear-gradient(180deg,#19d3a3,#1a8fd9)}
+.sub h2::before{display:none}
+.grid{align-items:stretch}
+.f{display:grid;grid-template-rows:1fr auto;gap:5px}
+.f .l{display:block;align-self:end;font-size:12.5px;font-weight:600;line-height:1.25;color:var(--mut2);letter-spacing:.2px}
+.inp{position:relative;display:block}
+.inp i{position:absolute;right:11px;top:50%;transform:translateY(-50%);font-style:normal;font-size:12px;color:var(--mut);pointer-events:none;background:#0a161c;padding-left:4px}
+input,select{background-color:#050e13;border-color:#25494d;height:42px;padding-top:0;padding-bottom:0}
+.combo{align-items:stretch}
+.row{padding:9px 12px;margin:0 -12px;border-radius:10px;border-bottom:0}
+.row:nth-child(even){background:#ffffff06}
+.row.pri{background:linear-gradient(135deg,#0f3b34,#0c2b3d);border:1px solid #1f6a5a;margin:0 0 6px;padding:12px 14px}
+.row.pri .v{background:linear-gradient(90deg,#fff,#7cf0cf);-webkit-background-clip:text;background-clip:text;color:transparent}
+.chip{box-shadow:0 0 0 1px #ffffff12 inset}
+.btn.pri{box-shadow:0 6px 18px -8px #19d3a3}
+.btn:hover{border-color:var(--acc);color:#fff}
+.cta{background:linear-gradient(135deg,#0d3a35,#0a2438);border-color:#23806a}
+.top{border-bottom-color:#1a3a3d}.brand{font-size:17px}
+@media(max-width:560px){.f .l{font-size:12px}.inp i{font-size:11px}}
 """
 
 JS = r"""

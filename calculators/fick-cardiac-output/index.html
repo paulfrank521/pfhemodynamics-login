@@ -21,9 +21,9 @@
 <div class="two">
 <section class="card" aria-label="Inputs">
 <h2>Blood gas data</h2>
-<div class="grid"><label class="f"><span class="l"><span>Hemoglobin</span><i>g/dL</i></span><input type="number" inputmode="decimal" step="any" min="0" data-k="hb" placeholder="e.g. 12" autocomplete="off"></label><label class="f"><span class="l"><span>Arterial O₂ saturation (SaO₂)</span><i>%</i></span><input type="number" inputmode="decimal" step="any" min="0" data-k="sao2" placeholder="e.g. 97" autocomplete="off"></label><label class="f"><span class="l"><span>Mixed venous O₂ saturation (SvO₂)</span><i>%</i></span><input type="number" inputmode="decimal" step="any" min="0" data-k="svo2" placeholder="e.g. 68" autocomplete="off"><small>Pulmonary artery blood.</small></label></div>
+<div class="grid"><label class="f"><span class="l">Hemoglobin</span><span class="inp"><input type="number" inputmode="decimal" step="any" min="0" data-k="hb" placeholder="e.g. 12" autocomplete="off" style="padding-right:50px"><i>g/dL</i></span></label><label class="f"><span class="l">Arterial O₂ saturation (SaO₂)</span><span class="inp"><input type="number" inputmode="decimal" step="any" min="0" data-k="sao2" placeholder="e.g. 97" autocomplete="off" style="padding-right:26px"><i>%</i></span></label><label class="f"><span class="l">Mixed venous O₂ saturation (SvO₂)</span><span class="inp"><input type="number" inputmode="decimal" step="any" min="0" data-k="svo2" placeholder="e.g. 68" autocomplete="off" style="padding-right:26px"><i>%</i></span></label></div>
 <h2>Oxygen consumption</h2>
-<div class="grid"><label class="f"><span class="l"><span>Measured VO₂</span><i>mL/min</i></span><input type="number" inputmode="decimal" step="any" min="0" data-k="vo2" placeholder="e.g. 250" autocomplete="off"></label></div>
+<div class="grid"><label class="f"><span class="l">Measured VO₂</span><span class="inp"><input type="number" inputmode="decimal" step="any" min="0" data-k="vo2" placeholder="e.g. 250" autocomplete="off" style="padding-right:66px"><i>mL/min</i></span></label></div>
 <div class="acts"><button class="btn" id="clear" type="button">Clear</button></div>
 </section>
 <section class="card" aria-live="polite"><h2>Results</h2><div id="out"></div><p id="msg"></p><div class="acts"><button class="btn" id="copy" type="button">Copy results</button></div></section>
