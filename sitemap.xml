@@ -1,4 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://pfhemodynamics.com/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://pfhemodynamics.com/</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://pfhemodynamics.com/calculators/</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://pfhemodynamics.com/calculators/svr/</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://pfhemodynamics.com/calculators/pvr/</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://pfhemodynamics.com/calculators/fick-cardiac-output/</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://pfhemodynamics.com/calculators/qp-qs/</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://pfhemodynamics.com/calculators/aortic-valve-area/</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://pfhemodynamics.com/calculators/mitral-valve-area/</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://pfhemodynamics.com/calculators/oxygen-delivery/</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://pfhemodynamics.com/calculators/bsa-ci/</loc><lastmod>2026-12-06</lastmod></url>
 </urlset>

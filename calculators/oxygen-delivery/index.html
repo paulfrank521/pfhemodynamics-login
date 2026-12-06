@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Oxygen Delivery (DO₂) Calculator – CaO₂, DO₂I and O₂ Extraction | PF Hemodynamics</title>
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Free oxygen delivery calculator: arterial oxygen content (CaO₂), DO₂ and DO₂I from hemoglobin, saturation and cardiac output, plus oxygen extraction ratio and VO₂ from SvO₂.">
+<link rel="canonical" href="https://pfhemodynamics.com/calculators/oxygen-delivery/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://pfhemodynamics.com/calculators/oxygen-delivery/">
+<meta property="og:title" content="Oxygen Delivery (DO₂) Calculator – CaO₂, DO₂I and O₂ Extraction"><meta property="og:description" content="Free oxygen delivery calculator: arterial oxygen content (CaO₂), DO₂ and DO₂I from hemoglobin, saturation and cardiac output, plus oxygen extraction ratio and VO₂ from SvO₂.">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="/calculators/calc.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Oxygen Delivery (DO₂) Calculator – CaO₂, DO₂I and O₂ Extraction", "url": "https://pfhemodynamics.com/calculators/oxygen-delivery/", "description": "Free oxygen delivery calculator: arterial oxygen content (CaO₂), DO₂ and DO₂I from hemoglobin, saturation and cardiac output, plus oxygen extraction ratio and VO₂ from SvO₂.", "applicationCategory": "EducationalApplication", "operatingSystem": "Web browser", "isAccessibleForFree": true, "author": {"@type": "Person", "name": "Paul Frank MD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://pfhemodynamics.com/"}, {"@type": "ListItem", "position": 2, "name": "Calculators", "item": "https://pfhemodynamics.com/calculators/"}, {"@type": "ListItem", "position": 3, "name": "Oxygen delivery", "item": "https://pfhemodynamics.com/calculators/oxygen-delivery/"}]}</script>
+</head><body>
+<header class="top"><a class="brand" href="/">PF <b>Hemodynamics</b></a><nav><a href="/calculators/">All calculators</a></nav></header>
+<main class="wrap">
+<nav class="crumb"><a href="/">Home</a> › <a href="/calculators/">Calculators</a> › Oxygen delivery</nav>
+<h1>Oxygen Delivery (DO₂) Calculator</h1>
+<p class="lead">Calculate arterial oxygen content, oxygen delivery (DO₂), indexed delivery (DO₂I) and, with SvO₂, oxygen consumption and extraction.</p>
+<section class="card" aria-label="Inputs">
+<h2>Oxygen content</h2>
+<div class="grid" style="margin-bottom:16px"><label class="f"><span class="l"><span>Hemoglobin</span><i>g/dL</i></span><input type="number" inputmode="decimal" step="any" min="0" data-k="hb" placeholder="e.g. 10" autocomplete="off"></label><label class="f"><span class="l"><span>Arterial O₂ saturation (SaO₂)</span><i>%</i></span><input type="number" inputmode="decimal" step="any" min="0" data-k="sao2" placeholder="e.g. 98" autocomplete="off"></label><label class="f"><span class="l"><span>PaO₂</span><i>mmHg</i><em>optional</em></span><input type="number" inputmode="decimal" step="any" min="0" data-k="pao2" placeholder="e.g. 100" autocomplete="off"><small>Adds the dissolved O₂ term.</small></label></div>
+<h2>Flow and consumption</h2>
+<div class="grid" style="margin-bottom:16px"><label class="f"><span class="l"><span>Cardiac output (CO)</span><i>L/min</i></span><input type="number" inputmode="decimal" step="any" min="0" data-k="co" placeholder="e.g. 5.0" autocomplete="off"></label><label class="f"><span class="l"><span>Mixed venous saturation (SvO₂)</span><i>%</i><em>optional</em></span><input type="number" inputmode="decimal" step="any" min="0" data-k="svo2" placeholder="e.g. 65" autocomplete="off"><small>Gives VO₂ and extraction ratio.</small></label><label class="f"><span class="l"><span>Measured VO₂</span><i>mL/min</i><em>optional</em></span><input type="number" inputmode="decimal" step="any" min="0" data-k="vo2" placeholder="e.g. 250" autocomplete="off"><small>Used if SvO₂ is blank.</small></label><div class="f"><span class="l"><span>Height</span><em>optional</em></span><span class="combo"><input type="number" inputmode="decimal" step="any" min="0" data-k="ht" placeholder="e.g. 175" autocomplete="off" aria-label="Height"><select data-k="htu" aria-label="Height unit"><option value="cm" selected>cm</option><option value="in">in</option></select></span><small>Optional: gives DO₂I.</small></div><div class="f"><span class="l"><span>Weight</span><em>optional</em></span><span class="combo"><input type="number" inputmode="decimal" step="any" min="0" data-k="wt" placeholder="e.g. 80" autocomplete="off" aria-label="Weight"><select data-k="wtu" aria-label="Weight unit"><option value="kg" selected>kg</option><option value="lb">lb</option></select></span></div></div>
+<div class="acts"><button class="btn" id="clear" type="button">Clear</button></div>
+</section>
+<section class="card" aria-live="polite"><h2>Results</h2><div id="out"></div><p id="msg"></p><div class="acts"><button class="btn" id="copy" type="button">Copy results</button></div></section>
+<section class="cta"><div><h2>Practise restoring oxygen delivery</h2><p id="ctaDyn"></p><p>In the simulator, hemorrhage, anemia, hypoxemia and low output change delivery. Transfuse, change the ventilator, add inotropes or start ECMO and watch SvO₂ and lactate respond.</p></div><a class="btn pri" href="/?utm_source=calculators&amp;utm_medium=oxygen-delivery&amp;utm_campaign=sim_cta">Open the simulator</a></section>
+<section class="info">
+<h2>Formulas</h2>
+<ul><li><code>CaO₂ = 1.34 × Hb × SaO₂ + 0.003 × PaO₂</code> (mL/dL; SaO₂ as a fraction)</li><li><code>DO₂ = CO × CaO₂ × 10</code> (mL/min, CO in L/min). DO₂I = DO₂ ÷ BSA.</li><li><code>VO₂ = CO × (CaO₂ − CvO₂) × 10</code> (Fick). Extraction ratio = VO₂ ÷ DO₂.</li><li>The venous content leaves out the dissolved O₂ term, which is small.</li></ul>
+<h2>Typical values</h2>
+<div class="tw"><table><tr><th>Measure</th><th>Typical</th></tr><tr><td>CaO₂</td><td>16–22 mL/dL</td></tr><tr><td>DO₂</td><td>900–1100 mL/min</td></tr><tr><td>DO₂I</td><td>500–600 mL/min/m²</td></tr><tr><td>VO₂</td><td>200–300 mL/min (about 120–160 mL/min/m²)</td></tr><tr><td>Extraction ratio</td><td>22–32%</td></tr></table></div>
+<h2>Three levers</h2>
+<p>Delivery depends on hemoglobin, saturation and cardiac output. Hemoglobin is the one that is easy to forget: at a given flow, halving hemoglobin roughly halves delivery.</p>
+<h2>Limits</h2>
+<ul><li>These are whole-body values. Regional delivery and microcirculatory problems are not captured.</li><li>Pulse oximetry saturation can differ from co-oximetry, especially with carboxyhemoglobin, methemoglobin or low perfusion.</li></ul>
+<h2>Related calculators</h2><div class="more"><a href="/calculators/fick-cardiac-output/">Fick cardiac output</a><a href="/calculators/bsa-ci/">BSA, cardiac index and stroke volume</a><a href="/calculators/svr/">SVR</a></div>
+</section>
+<p class="disc">For education only. These calculators are not a substitute for clinical judgment, institutional protocols or the product labeling of any device. Values are computed in your browser; nothing you enter is sent or stored.</p>
+</main>
+<footer>© 2026 Paul Frank MD · <a href="/">Hemodynamics Simulator</a> · <a href="/calculators/">Calculators</a></footer>
+<script src="/calculators/calc.js"></script>
+<script>
+Calc.init({compute:function(v){
+  var I=Calc.isNum,b=Calc.body(v),rows=[],msg='',cta='';
+  if(!I(v.hb)||!I(v.sao2))return{need:'Enter hemoglobin and arterial saturation (and cardiac output for delivery).'};
+  var ca=1.34*v.hb*v.sao2/100+(I(v.pao2)?0.003*v.pao2:0);
+  rows.push({label:'Arterial O₂ content (CaO₂)',val:ca,unit:'mL/dL',dec:1,range:[16,22],primary:!(I(v.co)&&v.co>0)});
+  if(I(v.co)&&v.co>0){
+    var d=v.co*ca*10;
+    rows.unshift({label:'Oxygen delivery (DO₂)',val:d,unit:'mL/min',dec:0,range:[900,1100],primary:true});
+    if(I(b.bsa))rows.splice(1,0,{label:'Indexed delivery (DO₂I)',val:d/b.bsa,unit:'mL/min/m²',dec:0,range:[500,600]});
+    var vo2=null,cv=null;
+    if(I(v.svo2)){cv=1.34*v.hb*v.svo2/100;vo2=v.co*(ca-cv)*10;rows.push({label:'Mixed venous O₂ content (CvO₂)',val:cv,unit:'mL/dL',dec:1});rows.push({label:'Oxygen consumption (VO₂, Fick)',val:vo2,unit:'mL/min',dec:0,range:[200,300]});}
+    else if(I(v.vo2)&&v.vo2>0)vo2=v.vo2;
+    if(vo2!=null){var er=vo2/d*100;rows.push({label:'Oxygen extraction ratio',val:er,unit:'%',dec:0,range:[22,32]});rows.push({label:'DO₂ : VO₂ ratio',val:d/vo2,unit:'',dec:1,normTxt:'≥5 : 1'});if(er>40)msg='Extraction above about 40% means delivery is falling short of demand. Look for anemia, low flow or hypoxemia, and for lactate or SvO₂ trends.';}
+    if(d<900)cta='Low delivery is fixed at the bedside by raising flow, hemoglobin or saturation. Try it on the simulator monitor.';
+  }
+  return{rows:rows,msg:msg,cta:cta};
+}});
+</script>
+</body></html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fick Cardiac Output Calculator – Assumed and Measured VO₂ | PF Hemodynamics</title>
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Free Fick cardiac output calculator: cardiac output and index from hemoglobin, arterial and mixed venous saturation, using measured or assumed oxygen consumption. Shows O₂ contents and a–v difference.">
+<link rel="canonical" href="https://pfhemodynamics.com/calculators/fick-cardiac-output/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://pfhemodynamics.com/calculators/fick-cardiac-output/">
+<meta property="og:title" content="Fick Cardiac Output Calculator – Assumed and Measured VO₂"><meta property="og:description" content="Free Fick cardiac output calculator: cardiac output and index from hemoglobin, arterial and mixed venous saturation, using measured or assumed oxygen consumption. Shows O₂ contents and a–v difference.">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="/calculators/calc.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Fick Cardiac Output Calculator – Assumed and Measured VO₂", "url": "https://pfhemodynamics.com/calculators/fick-cardiac-output/", "description": "Free Fick cardiac output calculator: cardiac output and index from hemoglobin, arterial and mixed venous saturation, using measured or assumed oxygen consumption. Shows O₂ contents and a–v difference.", "applicationCategory": "EducationalApplication", "operatingSystem": "Web browser", "isAccessibleForFree": true, "author": {"@type": "Person", "name": "Paul Frank MD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://pfhemodynamics.com/"}, {"@type": "ListItem", "position": 2, "name": "Calculators", "item": "https://pfhemodynamics.com/calculators/"}, {"@type": "ListItem", "position": 3, "name": "Fick cardiac output", "item": "https://pfhemodynamics.com/calculators/fick-cardiac-output/"}]}</script>
+</head><body>
+<header class="top"><a class="brand" href="/">PF <b>Hemodynamics</b></a><nav><a href="/calculators/">All calculators</a></nav></header>
+<main class="wrap">
+<nav class="crumb"><a href="/">Home</a> › <a href="/calculators/">Calculators</a> › Fick cardiac output</nav>
+<h1>Fick Cardiac Output Calculator</h1>
+<p class="lead">Estimate cardiac output with the Fick principle from hemoglobin, arterial and mixed venous saturations, and oxygen consumption (measured, or assumed from body surface area).</p>
+<section class="card" aria-label="Inputs">
+<h2>Blood gas data</h2>
+<div class="grid" style="margin-bottom:16px"><label class="f"><span class="l"><span>Hemoglobin</span><i>g/dL</i></span><input type="number" inputmode="decimal" step="any" min="0" data-k="hb" placeholder="e.g. 12" autocomplete="off"></label><label class="f"><span class="l"><span>Arterial O₂ saturation (SaO₂)</span><i>%</i></span><input type="number" inputmode="decimal" step="any" min="0" data-k="sao2" placeholder="e.g. 97" autocomplete="off"></label><label class="f"><span class="l"><span>Mixed venous O₂ saturation (SvO₂)</span><i>%</i></span><input type="number" inputmode="decimal" step="any" min="0" data-k="svo2" placeholder="e.g. 68" autocomplete="off"><small>Pulmonary artery blood.</small></label><label class="f"><span class="l"><span>PaO₂</span><i>mmHg</i><em>optional</em></span><input type="number" inputmode="decimal" step="any" min="0" data-k="pao2" placeholder="e.g. 100" autocomplete="off"><small>Adds the small dissolved O₂ term.</small></label><label class="f"><span class="l"><span>Mixed venous PO₂</span><i>mmHg</i><em>optional</em></span><input type="number" inputmode="decimal" step="any" min="0" data-k="pvo2" placeholder="e.g. 38" autocomplete="off"></label></div>
+<h2>Oxygen consumption</h2>
+<div class="grid" style="margin-bottom:16px"><label class="f"><span class="l"><span>Measured VO₂</span><i>mL/min</i><em>optional</em></span><input type="number" inputmode="decimal" step="any" min="0" data-k="vo2" placeholder="e.g. 250" autocomplete="off"><small>If blank, VO₂ index × BSA is used.</small></label><label class="f"><span class="l"><span>Assumed VO₂ index</span><i>mL/min/m²</i><em>optional</em></span><input type="number" inputmode="decimal" step="any" min="0" data-k="vo2i" placeholder="125" autocomplete="off" value="125"><small>Commonly 125 mL/min/m².</small></label><div class="f"><span class="l"><span>Height</span><em>optional</em></span><span class="combo"><input type="number" inputmode="decimal" step="any" min="0" data-k="ht" placeholder="e.g. 175" autocomplete="off" aria-label="Height"><select data-k="htu" aria-label="Height unit"><option value="cm" selected>cm</option><option value="in">in</option></select></span><small>Needed for the assumed VO₂ and for cardiac index.</small></div><div class="f"><span class="l"><span>Weight</span><em>optional</em></span><span class="combo"><input type="number" inputmode="decimal" step="any" min="0" data-k="wt" placeholder="e.g. 80" autocomplete="off" aria-label="Weight"><select data-k="wtu" aria-label="Weight unit"><option value="kg" selected>kg</option><option value="lb">lb</option></select></span></div></div>
+<div class="acts"><button class="btn" id="clear" type="button">Clear</button></div>
+</section>
+<section class="card" aria-live="polite"><h2>Results</h2><div id="out"></div><p id="msg"></p><div class="acts"><button class="btn" id="copy" type="button">Copy results</button></div></section>
+<section class="cta"><div><h2>See how cardiac output, SvO₂ and oxygen delivery move together</h2><p id="ctaDyn"></p><p>In the simulator, transfusion, inotropes, ventilation and ECMO change cardiac output, SvO₂ and saturation on a live monitor.</p></div><a class="btn pri" href="/?utm_source=calculators&amp;utm_medium=fick-cardiac-output&amp;utm_campaign=sim_cta">Open the simulator</a></section>
+<section class="info">
+<h2>Formulas</h2>
+<ul><li><code>CaO₂ = 1.34 × Hb × SaO₂ + 0.003 × PaO₂</code> (mL/dL; SaO₂ as a fraction)</li><li><code>CvO₂</code> uses the same equation with the mixed venous values.</li><li><code>CO = VO₂ ÷ [(CaO₂ − CvO₂) × 10]</code> in L/min, with VO₂ in mL/min and contents in mL/dL.</li><li>Assumed VO₂ = VO₂ index × BSA. 125 mL/min/m² is a common default.</li></ul><p>If PaO₂ or PvO₂ is left blank, the dissolved O₂ term is left out of that content.</p>
+<h2>Typical values</h2>
+<div class="tw"><table><tr><th>Measure</th><th>Typical</th></tr><tr><td>Cardiac output</td><td>4–8 L/min</td></tr><tr><td>Cardiac index</td><td>2.5–4.0 L/min/m²</td></tr><tr><td>Arterial–venous O₂ difference</td><td>3.5–5.5 mL/dL</td></tr><tr><td>Mixed venous saturation</td><td>65–75%</td></tr></table></div>
+<h2>When it is used</h2>
+<ul><li>Right heart catheterization when thermodilution is unreliable, for example with a shunt or severe tricuspid regurgitation.</li><li>Cross-checking a thermodilution value that does not fit the clinical picture.</li></ul>
+<h2>Limits</h2>
+<ul><li>Assumed VO₂ is the main source of error. Use measured VO₂ (indirect calorimetry) when accuracy matters.</li><li>The mixed venous sample must come from the pulmonary artery. A right atrial sample can be contaminated by a shunt.</li></ul>
+<h2>Related calculators</h2><div class="more"><a href="/calculators/oxygen-delivery/">Oxygen delivery</a><a href="/calculators/qp-qs/">Qp:Qs shunt</a><a href="/calculators/bsa-ci/">BSA, cardiac index and stroke volume</a></div>
+</section>
+<p class="disc">For education only. These calculators are not a substitute for clinical judgment, institutional protocols or the product labeling of any device. Values are computed in your browser; nothing you enter is sent or stored.</p>
+</main>
+<footer>© 2026 Paul Frank MD · <a href="/">Hemodynamics Simulator</a> · <a href="/calculators/">Calculators</a></footer>
+<script src="/calculators/calc.js"></script>
+<script>
+Calc.init({compute:function(v){
+  var I=Calc.isNum,b=Calc.body(v);
+  if(!I(v.hb)||!I(v.sao2)||!I(v.svo2))return{need:'Enter hemoglobin, arterial saturation and mixed venous saturation.'};
+  var ca=1.34*v.hb*v.sao2/100+(I(v.pao2)?0.003*v.pao2:0);
+  var cv=1.34*v.hb*v.svo2/100+(I(v.pvo2)?0.003*v.pvo2:0);
+  var d=ca-cv;
+  if(d<=0)return{need:'Arterial O₂ content must be higher than mixed venous content.'};
+  var vo2,src;
+  if(I(v.vo2)&&v.vo2>0){vo2=v.vo2;src='measured'}
+  else if(I(b.bsa)&&I(v.vo2i)&&v.vo2i>0){vo2=v.vo2i*b.bsa;src='assumed ('+v.vo2i+' mL/min/m² × BSA)'}
+  else return{need:'Enter measured VO₂, or height and weight to use an assumed VO₂ index.'};
+  var co=vo2/(d*10),rows=[];
+  rows.push({label:'Cardiac output',val:co,unit:'L/min',dec:2,range:[4,8],primary:true});
+  if(I(b.bsa))rows.push({label:'Cardiac index',val:co/b.bsa,unit:'L/min/m²',dec:2,range:[2.5,4]});
+  rows.push({label:'Arterial O₂ content (CaO₂)',val:ca,unit:'mL/dL',dec:1,range:[16,22]});
+  rows.push({label:'Mixed venous O₂ content (CvO₂)',val:cv,unit:'mL/dL',dec:1});
+  rows.push({label:'Arterial–venous O₂ difference',val:d,unit:'mL/dL',dec:1,range:[3.5,5.5]});
+  rows.push({label:'VO₂ used',val:vo2,unit:'mL/min',dec:0,sub:src});
+  if(I(b.bsa))rows.push({label:'BSA (Mosteller)',val:b.bsa,unit:'m²',dec:2});
+  var msg=src.indexOf('assumed')===0?'Assumed VO₂ can differ from true consumption by 25% or more, especially in critical illness, fever or sedation, and it carries straight into cardiac output.':'';
+  return{rows:rows,msg:msg};
+}});
+</script>
+</body></html>

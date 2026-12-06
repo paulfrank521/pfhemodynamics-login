@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aortic Valve Area Calculator – Continuity Equation and DVI | PF Hemodynamics</title>
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Free aortic valve area calculator using the continuity equation: AVA, dimensionless index, indexed AVA and stroke volume index, with severe aortic stenosis thresholds and low-flow low-gradient flags.">
+<link rel="canonical" href="https://pfhemodynamics.com/calculators/aortic-valve-area/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://pfhemodynamics.com/calculators/aortic-valve-area/">
+<meta property="og:title" content="Aortic Valve Area Calculator – Continuity Equation and DVI"><meta property="og:description" content="Free aortic valve area calculator using the continuity equation: AVA, dimensionless index, indexed AVA and stroke volume index, with severe aortic stenosis thresholds and low-flow low-gradient flags.">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="/calculators/calc.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Aortic Valve Area Calculator – Continuity Equation and DVI", "url": "https://pfhemodynamics.com/calculators/aortic-valve-area/", "description": "Free aortic valve area calculator using the continuity equation: AVA, dimensionless index, indexed AVA and stroke volume index, with severe aortic stenosis thresholds and low-flow low-gradient flags.", "applicationCategory": "EducationalApplication", "operatingSystem": "Web browser", "isAccessibleForFree": true, "author": {"@type": "Person", "name": "Paul Frank MD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://pfhemodynamics.com/"}, {"@type": "ListItem", "position": 2, "name": "Calculators", "item": "https://pfhemodynamics.com/calculators/"}, {"@type": "ListItem", "position": 3, "name": "Aortic valve area", "item": "https://pfhemodynamics.com/calculators/aortic-valve-area/"}]}</script>
+</head><body>
+<header class="top"><a class="brand" href="/">PF <b>Hemodynamics</b></a><nav><a href="/calculators/">All calculators</a></nav></header>
+<main class="wrap">
+<nav class="crumb"><a href="/">Home</a> › <a href="/calculators/">Calculators</a> › Aortic valve area</nav>
+<h1>Aortic Valve Area Calculator</h1>
+<p class="lead">Calculate aortic valve area (AVA) with the continuity equation from echocardiographic LVOT diameter and velocity time integrals. Also gives the dimensionless index, indexed AVA and stroke volume index.</p>
+<section class="card" aria-label="Inputs">
+<h2>Echo measurements</h2>
+<div class="grid" style="margin-bottom:16px"><label class="f"><span class="l"><span>LVOT diameter</span><i>cm</i></span><input type="number" inputmode="decimal" step="any" min="0" data-k="lvotd" placeholder="e.g. 2.0" autocomplete="off"></label><label class="f"><span class="l"><span>LVOT VTI</span><i>cm</i></span><input type="number" inputmode="decimal" step="any" min="0" data-k="vtilvot" placeholder="e.g. 20" autocomplete="off"></label><label class="f"><span class="l"><span>Aortic valve VTI</span><i>cm</i></span><input type="number" inputmode="decimal" step="any" min="0" data-k="vtiav" placeholder="e.g. 80" autocomplete="off"></label><label class="f"><span class="l"><span>Mean gradient</span><i>mmHg</i><em>optional</em></span><input type="number" inputmode="decimal" step="any" min="0" data-k="mg" placeholder="e.g. 45" autocomplete="off"></label><label class="f"><span class="l"><span>Peak velocity (Vmax)</span><i>m/s</i><em>optional</em></span><input type="number" inputmode="decimal" step="any" min="0" data-k="vmax" placeholder="e.g. 4.2" autocomplete="off"></label></div>
+<h2>Body size</h2>
+<div class="grid" style="margin-bottom:16px"><div class="f"><span class="l"><span>Height</span><em>optional</em></span><span class="combo"><input type="number" inputmode="decimal" step="any" min="0" data-k="ht" placeholder="e.g. 175" autocomplete="off" aria-label="Height"><select data-k="htu" aria-label="Height unit"><option value="cm" selected>cm</option><option value="in">in</option></select></span><small>Optional: gives AVA index and stroke volume index.</small></div><div class="f"><span class="l"><span>Weight</span><em>optional</em></span><span class="combo"><input type="number" inputmode="decimal" step="any" min="0" data-k="wt" placeholder="e.g. 80" autocomplete="off" aria-label="Weight"><select data-k="wtu" aria-label="Weight unit"><option value="kg" selected>kg</option><option value="lb">lb</option></select></span></div></div>
+<h2>Catheterization (optional)</h2>
+<div class="grid" style="margin-bottom:16px"><label class="f"><span class="l"><span>Cardiac output</span><i>L/min</i><em>optional</em></span><input type="number" inputmode="decimal" step="any" min="0" data-k="co" placeholder="e.g. 4.5" autocomplete="off"><small>With a gradient, gives the Hakki estimate.</small></label><label class="f"><span class="l"><span>Mean or peak-to-peak gradient</span><i>mmHg</i><em>optional</em></span><input type="number" inputmode="decimal" step="any" min="0" data-k="grad" placeholder="e.g. 40" autocomplete="off"></label></div>
+<div class="acts"><button class="btn" id="clear" type="button">Clear</button></div>
+</section>
+<section class="card" aria-live="polite"><h2>Results</h2><div id="out"></div><p id="msg"></p><div class="acts"><button class="btn" id="copy" type="button">Copy results</button></div></section>
+<section class="cta"><div><h2>Practise severe aortic stenosis</h2><p id="ctaDyn"></p><p>In the simulator, AS cases start unfavourable. Heart rate, rhythm, preload and SVR change forward flow and the gradient, as in the OR or ICU.</p></div><a class="btn pri" href="/?utm_source=calculators&amp;utm_medium=aortic-valve-area&amp;utm_campaign=sim_cta">Open the simulator</a></section>
+<section class="info">
+<h2>Formulas</h2>
+<ul><li>LVOT area = π × (LVOT diameter ÷ 2)²</li><li>Stroke volume = LVOT area × LVOT VTI</li><li><code>AVA = LVOT area × LVOT VTI ÷ AV VTI</code></li><li>Dimensionless index = LVOT VTI ÷ AV VTI. This avoids the LVOT diameter, which is the largest source of error.</li><li>Hakki (cath): <code>AVA ≈ CO ÷ √gradient</code>, with CO in L/min.</li></ul>
+<h2>Severe aortic stenosis (2020 ACC/AHA, ASE)</h2>
+<div class="tw"><table><tr><th>Parameter</th><th>Severe</th></tr><tr><td>Aortic valve area</td><td>≤1.0 cm²</td></tr><tr><td>Indexed AVA</td><td>≤0.6 cm²/m²</td></tr><tr><td>Peak velocity</td><td>≥4.0 m/s</td></tr><tr><td>Mean gradient</td><td>≥40 mmHg</td></tr><tr><td>Dimensionless index</td><td>≤0.25</td></tr><tr><td>Low flow</td><td>stroke volume index &lt;35 mL/m²</td></tr></table></div>
+<h2>Limits</h2>
+<ul><li>LVOT diameter is squared, so a 1 mm error changes the area by about 10%.</li><li>Measure the LVOT diameter and the LVOT VTI at the same site, and align the Doppler beam with the flow.</li><li>Atrial fibrillation: average several beats. Significant aortic regurgitation or a very small valve can distort the result.</li></ul>
+<h2>Related calculators</h2><div class="more"><a href="/calculators/mitral-valve-area/">Mitral valve area</a><a href="/calculators/bsa-ci/">BSA, cardiac index and stroke volume</a><a href="/calculators/svr/">SVR</a></div>
+</section>
+<p class="disc">For education only. These calculators are not a substitute for clinical judgment, institutional protocols or the product labeling of any device. Values are computed in your browser; nothing you enter is sent or stored.</p>
+</main>
+<footer>© 2026 Paul Frank MD · <a href="/">Hemodynamics Simulator</a> · <a href="/calculators/">Calculators</a></footer>
+<script src="/calculators/calc.js"></script>
+<script>
+Calc.init({compute:function(v){
+  var I=Calc.isNum,b=Calc.body(v),rows=[],m=[];
+  var hasEcho=I(v.lvotd)&&I(v.vtilvot)&&I(v.vtiav)&&v.vtiav>0&&v.lvotd>0;
+  var hasCath=I(v.co)&&I(v.grad)&&v.grad>0;
+  if(!hasEcho&&!hasCath)return{need:'Enter LVOT diameter, LVOT VTI and aortic valve VTI (or cardiac output and gradient for the cath estimate).'};
+  var ava,svi,cta='';
+  if(hasEcho){
+    var area=Math.PI*Math.pow(v.lvotd/2,2),sv=area*v.vtilvot,dvi=v.vtilvot/v.vtiav;
+    ava=sv/v.vtiav;
+    var fl=ava<=1?{t:'Severe range',c:'bad'}:ava<=1.5?{t:'Moderate range',c:'warn'}:{t:'Not severe',c:'ok'};
+    rows.push({label:'Aortic valve area (continuity)',val:ava,unit:'cm²',dec:2,flag:fl,primary:true,normTxt:'3.0–4.0 (severe ≤1.0)'});
+    rows.push({label:'Dimensionless index (VTI ratio)',val:dvi,unit:'',dec:2,flag:dvi<=0.25?{t:'Severe range',c:'bad'}:{t:'Not severe',c:'ok'},normTxt:'≥0.5 (severe ≤0.25)'});
+    if(I(b.bsa)){
+      rows.push({label:'Indexed AVA',val:ava/b.bsa,unit:'cm²/m²',dec:2,flag:ava/b.bsa<=0.6?{t:'Severe range',c:'bad'}:{t:'Not severe',c:'ok'},normTxt:'severe ≤0.6'});
+      svi=sv/b.bsa;
+      rows.push({label:'Stroke volume index',val:svi,unit:'mL/m²',dec:0,range:[35,null],sub:'low flow if <35'});
+    }
+    rows.push({label:'LVOT area',val:area,unit:'cm²',dec:2});
+    rows.push({label:'Stroke volume (LVOT)',val:sv,unit:'mL',dec:0});
+    if(I(v.mg))m.push('Mean gradient '+v.mg+' mmHg ('+(v.mg>=40?'severe range, ≥40':'below 40')+').');
+    if(I(v.vmax))m.push('Peak velocity '+v.vmax+' m/s ('+(v.vmax>=4?'severe range, ≥4.0':'below 4.0')+').');
+    if(ava<=1&&I(v.mg)&&v.mg<40)m.push('<b>AVA ≤1.0 cm² with a mean gradient below 40 mmHg:</b> check for low flow (stroke volume index <35 mL/m²) and discordant measurements. Low-flow, low-gradient severe aortic stenosis can occur with reduced or preserved ejection fraction.');
+    if(ava<=1)cta='Severe aortic stenosis tolerates tachycardia, vasodilation and loss of sinus rhythm badly. Practise it in the simulator.';
+  }
+  if(hasCath)rows.push({label:'Aortic valve area (Hakki, cath)',sub:'CO ÷ √gradient',val:v.co/Math.sqrt(v.grad),unit:'cm²',dec:2,flag:v.co/Math.sqrt(v.grad)<=1?{t:'Severe range',c:'bad'}:{t:'Not severe',c:'ok'}});
+  return{rows:rows,msg:m.join(' '),cta:cta};
+}});
+</script>
+</body></html>
