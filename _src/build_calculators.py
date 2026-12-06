@@ -385,7 +385,7 @@ Calc.init({compute:function(v){
 BY_SLUG = {p['slug']: p for p in PAGES}
 
 SUBFORM = ('<form class="card sub" id="sub" novalidate><h2>Get new calculators and cases</h2>'
-           '<p>Occasional email when new calculators and simulator cases are added. No spam.</p>'
+           '<p>Occasional email when new tools are added. No spam.</p>'
            '<div class="subrow"><input type="email" id="subEmail" placeholder="you@hospital.org" autocomplete="email" aria-label="Email address">'
            '<input type="text" id="subHp" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">'
            '<button class="btn pri" type="submit">Notify me</button></div><p id="subMsg" aria-live="polite"></p></form>\n')
@@ -437,18 +437,18 @@ def build_page(p):
     h += top()
     h += '<main class="wrap">\n<nav class="crumb"><a href="/">Home</a> › <a href="/calculators/">Calculators</a> › %s</nav>\n' % p['name']
     h += '<h1>%s</h1>\n<p class="lead">%s</p>\n' % (p['h1'], p['lead'])
-    h += '<section class="card" aria-label="Inputs">\n'
+    h += '<div class="two">\n<section class="card" aria-label="Inputs">\n'
     for title, fields in p['groups']:
-        h += '<h2>%s</h2>\n<div class="grid" style="margin-bottom:16px">%s</div>\n' % (title, ''.join(fields))
+        h += '<h2>%s</h2>\n<div class="grid">%s</div>\n' % (title, ''.join(fields))
     h += '<div class="acts"><button class="btn" id="clear" type="button">Clear</button></div>\n</section>\n'
     h += ('<section class="card" aria-live="polite"><h2>Results</h2><div id="out"></div><p id="msg"></p>'
-          '<div class="acts"><button class="btn" id="copy" type="button">Copy results</button></div></section>\n')
+          '<div class="acts"><button class="btn" id="copy" type="button">Copy results</button></div></section>\n</div>\n')
     h += ('<section class="cta"><div><h2>%s</h2><p id="ctaDyn"></p><p>%s</p></div>'
           '<a class="btn pri" id="simBtn" href="%s" data-href="%s">Open the simulator</a></section>\n' % (p['cta_h'], p['cta_t'], cta_url(p['slug']), cta_url(p['slug'])))
     h += SUBFORM
     h += '<section class="info">\n'
     for t, body in p['info']:
-        h += '<h2>%s</h2>\n%s\n' % (t, body)
+        h += '<details><summary>%s</summary>\n%s\n</details>\n' % (t, body)
     h += '<h2>Related calculators</h2><div class="more">%s</div>\n</section>\n' % ''.join(
         '<a href="/calculators/%s/">%s</a>' % (s, BY_SLUG[s]['name']) for s in p['related'])
     h += '<p class="disc">%s</p>\n</main>\n' % DISC

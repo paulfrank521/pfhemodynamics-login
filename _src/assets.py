@@ -74,6 +74,37 @@ footer a{color:#7fa3a6}
 #subMsg{margin:10px 0 0;font-size:14px;min-height:1.2em}#subMsg.ok{color:var(--ok)}#subMsg.err{color:var(--bad)}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 @media(max-width:560px){h1{font-size:23px}.row .v{font-size:18px}.row.pri .v{font-size:26px}.wrap{padding:14px 14px 32px}.card{padding:14px}}
+
+/* compact layout */
+.top{padding:8px 20px}
+.wrap{padding:10px 20px 28px}
+.crumb{margin-bottom:2px;font-size:12px}
+h1{font-size:24px;margin:2px 0 4px}
+.lead{font-size:14px;margin:0 0 10px;line-height:1.45}
+.card{padding:12px 14px;margin:10px 0;border-radius:14px}
+.card h2{margin:0 0 8px;font-size:13px}
+.grid{grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px 10px;margin-bottom:10px}
+.f{gap:3px;font-size:13px;min-width:0}.f .l{align-items:flex-end}
+.f small{display:none}
+input,select{padding:8px 10px;border-radius:8px}
+.acts{margin-top:8px;gap:8px}
+.btn{padding:7px 12px;font-size:14px}
+.row{padding:6px 0}
+.row .v{font-size:18px}.row.pri .v{font-size:24px}
+.cta{padding:12px 14px;margin:10px 0;gap:10px}
+.cta h2{font-size:16px}
+.cta p{font-size:13px}
+.two{display:grid;grid-template-columns:1fr;gap:0 14px;align-items:start}
+@media(min-width:880px){.two{grid-template-columns:1.15fr 1fr}.two>.card:last-child{position:sticky;top:8px}}
+.info details{border-bottom:1px solid #12282b}
+.info summary{cursor:pointer;padding:9px 0;font-weight:650;font-size:15px;list-style:none;display:flex;justify-content:space-between}
+.info summary::after{content:'+';color:var(--mut)}
+.info details[open] summary::after{content:'\u2212'}
+.info details>*:not(summary){margin-top:0}
+.info h2{margin:14px 0 6px;font-size:15px}
+.sub{padding:10px 14px}.sub h2{margin-bottom:4px}.sub p{margin:0 0 6px;font-size:13px}
+.disc{margin-top:12px}
+@media(max-width:560px){h1{font-size:21px}.wrap{padding:8px 12px 24px}.card{padding:10px 12px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.f .l em{display:none}.f .l{flex-wrap:wrap;gap:0 6px}.combo select{width:62px}.top nav{display:none}}
 """
 
 JS = r"""
