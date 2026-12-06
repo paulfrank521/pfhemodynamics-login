@@ -27,6 +27,7 @@
 </section>
 <section class="card" aria-live="polite"><h2>Results</h2><div id="out"></div><p id="msg"></p><div class="acts"><button class="btn" id="copy" type="button">Copy results</button></div></section>
 <section class="cta"><div><h2>Practise vasoplegia, septic shock and afterload management</h2><p id="ctaDyn"></p><p>The simulator shows MAP, CVP, cardiac output and SVR respond to vasopressors, vasodilators, volume and anesthetics in real time.</p></div><a class="btn pri" id="simBtn" href="/?utm_source=calculators&amp;utm_medium=svr&amp;utm_campaign=sim_cta&amp;from=svr" data-href="/?utm_source=calculators&amp;utm_medium=svr&amp;utm_campaign=sim_cta&amp;from=svr">Open the simulator</a></section>
+<form class="card sub" id="sub" novalidate><h2>Get new calculators and cases</h2><p>Occasional email when new calculators and simulator cases are added. No spam.</p><div class="subrow"><input type="email" id="subEmail" placeholder="you@hospital.org" autocomplete="email" aria-label="Email address"><input type="text" id="subHp" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="btn pri" type="submit">Notify me</button></div><p id="subMsg" aria-live="polite"></p></form>
 <section class="info">
 <h2>Formulas</h2>
 <ul><li><code>SVR = 80 × (MAP − CVP) ÷ CO</code> in dyn·s·cm⁻⁵</li><li>Wood units = (MAP − CVP) ÷ CO. 1 Wood unit = 80 dyn·s·cm⁻⁵.</li><li><code>SVRI = 80 × (MAP − CVP) ÷ CI</code> = SVR × BSA. Cardiac index (CI) = CO ÷ BSA.</li><li>If MAP is blank, MAP is estimated as diastolic + (systolic − diastolic) ÷ 3.</li><li>BSA uses the Mosteller formula: √(height cm × weight kg ÷ 3600).</li></ul>
@@ -38,7 +39,7 @@
 <ul><li>SVR is a calculated index of afterload, not a measured property. It assumes steady flow and ignores pulsatile load.</li><li>Thermodilution error in cardiac output carries straight into SVR, so trend values rather than relying on one number.</li><li>An unmeasured or wrong CVP shifts the result, mainly when CVP is high.</li></ul>
 <h2>Related calculators</h2><div class="more"><a href="/calculators/pvr/">PVR</a><a href="/calculators/bsa-ci/">BSA, cardiac index and stroke volume</a><a href="/calculators/oxygen-delivery/">Oxygen delivery</a></div>
 </section>
-<p class="disc">For education only. These calculators are not a substitute for clinical judgment, institutional protocols or the product labeling of any device. Values are computed in your browser; nothing you enter is sent or stored.</p>
+<p class="disc">For education only. These calculators are not a substitute for clinical judgment, institutional protocols or the product labeling of any device. Values are computed in your browser and are not stored or sent, unless you click Open the simulator, which passes them to the simulator in the page address. We count anonymous page views (page and referring site only; no cookies, no values).</p>
 </main>
 <footer>© 2026 Paul Frank MD · <a href="/">Hemodynamics Simulator</a> · <a href="/calculators/">Calculators</a></footer>
 <script src="/calculators/calc.js"></script>

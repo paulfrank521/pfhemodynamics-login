@@ -383,8 +383,16 @@ Calc.init({compute:function(v){
 ]
 
 BY_SLUG = {p['slug']: p for p in PAGES}
+
+SUBFORM = ('<form class="card sub" id="sub" novalidate><h2>Get new calculators and cases</h2>'
+           '<p>Occasional email when new calculators and simulator cases are added. No spam.</p>'
+           '<div class="subrow"><input type="email" id="subEmail" placeholder="you@hospital.org" autocomplete="email" aria-label="Email address">'
+           '<input type="text" id="subHp" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">'
+           '<button class="btn pri" type="submit">Notify me</button></div><p id="subMsg" aria-live="polite"></p></form>\n')
+
 DISC = ('For education only. These calculators are not a substitute for clinical judgment, institutional protocols or the product labeling of any device. '
-        'Values are computed in your browser; nothing you enter is sent or stored.')
+        'Values are computed in your browser and are not stored or sent, unless you click Open the simulator, which passes them to the simulator in the page address. '
+        'We count anonymous page views (page and referring site only; no cookies, no values).')
 
 
 def cta_url(slug):
@@ -437,6 +445,7 @@ def build_page(p):
           '<div class="acts"><button class="btn" id="copy" type="button">Copy results</button></div></section>\n')
     h += ('<section class="cta"><div><h2>%s</h2><p id="ctaDyn"></p><p>%s</p></div>'
           '<a class="btn pri" id="simBtn" href="%s" data-href="%s">Open the simulator</a></section>\n' % (p['cta_h'], p['cta_t'], cta_url(p['slug']), cta_url(p['slug'])))
+    h += SUBFORM
     h += '<section class="info">\n'
     for t, body in p['info']:
         h += '<h2>%s</h2>\n%s\n' % (t, body)
@@ -463,8 +472,9 @@ def build_hub():
     h += ('<section class="cta"><div><h2>Put the numbers to work</h2><p>The Hemodynamics Simulator is a realistic ICU and OR bedside monitor with 50+ case types. '
           'Treat the patient and watch the same variables change. %s</p></div>'
           '<a class="btn pri" href="%s">Open the simulator</a></section>\n' % (SIM_INTRO, cta_url('hub')))
+    h += SUBFORM
     h += '<p class="disc">%s</p>\n</main>\n' % DISC
-    h += foot() + '</body></html>\n'
+    h += foot() + '<script src="/calculators/calc.js"></script>\n</body></html>\n'
     return h
 
 

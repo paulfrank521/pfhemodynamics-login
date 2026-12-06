@@ -27,6 +27,7 @@
 </section>
 <section class="card" aria-live="polite"><h2>Results</h2><div id="out"></div><p id="msg"></p><div class="acts"><button class="btn" id="copy" type="button">Copy results</button></div></section>
 <section class="cta"><div><h2>Practise mitral stenosis cases</h2><p id="ctaDyn"></p><p>In the simulator, heart rate, atrial fibrillation, volume and pulmonary vasodilators change the transmitral gradient, wedge pressure and oxygenation.</p></div><a class="btn pri" id="simBtn" href="/?utm_source=calculators&amp;utm_medium=mitral-valve-area&amp;utm_campaign=sim_cta&amp;from=mitral-valve-area" data-href="/?utm_source=calculators&amp;utm_medium=mitral-valve-area&amp;utm_campaign=sim_cta&amp;from=mitral-valve-area">Open the simulator</a></section>
+<form class="card sub" id="sub" novalidate><h2>Get new calculators and cases</h2><p>Occasional email when new calculators and simulator cases are added. No spam.</p><div class="subrow"><input type="email" id="subEmail" placeholder="you@hospital.org" autocomplete="email" aria-label="Email address"><input type="text" id="subHp" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="btn pri" type="submit">Notify me</button></div><p id="subMsg" aria-live="polite"></p></form>
 <section class="info">
 <h2>Formulas</h2>
 <ul><li><code>MVA = 220 ÷ PHT</code> (cm², PHT in ms)</li><li>PHT is the time for the peak E-wave pressure gradient to fall by half. Pressure falls to half when velocity falls to 70% of its peak.</li><li>Hakki: <code>MVA ≈ CO ÷ √mean gradient</code>, with CO in L/min. It works best at heart rates 60–100.</li></ul>
@@ -36,7 +37,7 @@
 <ul><li>PHT is not valid immediately after balloon valvuloplasty, with significant aortic regurgitation, after mitral valve replacement, or with abnormal LV compliance.</li><li>Fast heart rates shorten diastole and make the half-time hard to trace. In atrial fibrillation, average several beats.</li><li>Use planimetry on 2D or 3D echo when PHT is unreliable.</li></ul>
 <h2>Related calculators</h2><div class="more"><a href="/calculators/aortic-valve-area/">Aortic valve area</a><a href="/calculators/pvr/">PVR</a><a href="/calculators/bsa-ci/">BSA, cardiac index and stroke volume</a></div>
 </section>
-<p class="disc">For education only. These calculators are not a substitute for clinical judgment, institutional protocols or the product labeling of any device. Values are computed in your browser; nothing you enter is sent or stored.</p>
+<p class="disc">For education only. These calculators are not a substitute for clinical judgment, institutional protocols or the product labeling of any device. Values are computed in your browser and are not stored or sent, unless you click Open the simulator, which passes them to the simulator in the page address. We count anonymous page views (page and referring site only; no cookies, no values).</p>
 </main>
 <footer>© 2026 Paul Frank MD · <a href="/">Hemodynamics Simulator</a> · <a href="/calculators/">Calculators</a></footer>
 <script src="/calculators/calc.js"></script>

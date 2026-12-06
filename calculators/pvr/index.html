@@ -27,6 +27,7 @@
 </section>
 <section class="card" aria-live="polite"><h2>Results</h2><div id="out"></div><p id="msg"></p><div class="acts"><button class="btn" id="copy" type="button">Copy results</button></div></section>
 <section class="cta"><div><h2>Practise RV failure, PE and pulmonary hypertension</h2><p id="ctaDyn"></p><p>Change ventilator settings, FiO₂, inhaled nitric oxide and inotropes and watch PA pressures, CVP and cardiac output respond.</p></div><a class="btn pri" id="simBtn" href="/?utm_source=calculators&amp;utm_medium=pvr&amp;utm_campaign=sim_cta&amp;from=pvr" data-href="/?utm_source=calculators&amp;utm_medium=pvr&amp;utm_campaign=sim_cta&amp;from=pvr">Open the simulator</a></section>
+<form class="card sub" id="sub" novalidate><h2>Get new calculators and cases</h2><p>Occasional email when new calculators and simulator cases are added. No spam.</p><div class="subrow"><input type="email" id="subEmail" placeholder="you@hospital.org" autocomplete="email" aria-label="Email address"><input type="text" id="subHp" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="btn pri" type="submit">Notify me</button></div><p id="subMsg" aria-live="polite"></p></form>
 <section class="info">
 <h2>Formulas</h2>
 <ul><li><code>PVR (Wood units) = (mPAP − PAWP) ÷ CO</code></li><li><code>PVR (dyn·s·cm⁻⁵) = 80 × (mPAP − PAWP) ÷ CO</code></li><li>Transpulmonary gradient (TPG) = mPAP − PAWP. Diastolic pulmonary gradient (DPG) = dPAP − PAWP.</li><li>PVRI = PVR × BSA = TPG ÷ cardiac index.</li></ul>
@@ -38,7 +39,7 @@
 <ul><li>Wedge pressure is affected by respiratory swings, so measure at end-expiration. Over-wedging or a wrongly placed catheter gives false values.</li><li>PVR is flow-dependent and falls as cardiac output rises. Compare with the same flow conditions.</li><li>In severe tricuspid regurgitation, thermodilution cardiac output can be unreliable.</li></ul>
 <h2>Related calculators</h2><div class="more"><a href="/calculators/svr/">SVR</a><a href="/calculators/qp-qs/">Qp:Qs shunt</a><a href="/calculators/fick-cardiac-output/">Fick cardiac output</a></div>
 </section>
-<p class="disc">For education only. These calculators are not a substitute for clinical judgment, institutional protocols or the product labeling of any device. Values are computed in your browser; nothing you enter is sent or stored.</p>
+<p class="disc">For education only. These calculators are not a substitute for clinical judgment, institutional protocols or the product labeling of any device. Values are computed in your browser and are not stored or sent, unless you click Open the simulator, which passes them to the simulator in the page address. We count anonymous page views (page and referring site only; no cookies, no values).</p>
 </main>
 <footer>© 2026 Paul Frank MD · <a href="/">Hemodynamics Simulator</a> · <a href="/calculators/">Calculators</a></footer>
 <script src="/calculators/calc.js"></script>

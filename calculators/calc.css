@@ -68,4 +68,8 @@ footer a{color:#7fa3a6}
 .cards a:hover{border-color:var(--acc)}
 .cards b{display:block;font-size:16px;margin-bottom:4px}
 .cards span{color:var(--mut2);font-size:14px}
+.sub .subrow{display:flex;gap:10px;flex-wrap:wrap}.sub input[type=email]{flex:1;min-width:220px;width:auto}
+.sub p{margin:0 0 10px;color:var(--mut2);font-size:14px}
+#subMsg{margin:10px 0 0;font-size:14px;min-height:1.2em}#subMsg.ok{color:var(--ok)}#subMsg.err{color:var(--bad)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 @media(max-width:560px){h1{font-size:23px}.row .v{font-size:18px}.row.pri .v{font-size:26px}.wrap{padding:14px 14px 32px}.card{padding:14px}}

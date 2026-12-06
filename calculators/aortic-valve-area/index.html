@@ -29,6 +29,7 @@
 </section>
 <section class="card" aria-live="polite"><h2>Results</h2><div id="out"></div><p id="msg"></p><div class="acts"><button class="btn" id="copy" type="button">Copy results</button></div></section>
 <section class="cta"><div><h2>Practise severe aortic stenosis</h2><p id="ctaDyn"></p><p>In the simulator, AS cases start unfavourable. Heart rate, rhythm, preload and SVR change forward flow and the gradient, as in the OR or ICU.</p></div><a class="btn pri" id="simBtn" href="/?utm_source=calculators&amp;utm_medium=aortic-valve-area&amp;utm_campaign=sim_cta&amp;from=aortic-valve-area" data-href="/?utm_source=calculators&amp;utm_medium=aortic-valve-area&amp;utm_campaign=sim_cta&amp;from=aortic-valve-area">Open the simulator</a></section>
+<form class="card sub" id="sub" novalidate><h2>Get new calculators and cases</h2><p>Occasional email when new calculators and simulator cases are added. No spam.</p><div class="subrow"><input type="email" id="subEmail" placeholder="you@hospital.org" autocomplete="email" aria-label="Email address"><input type="text" id="subHp" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="btn pri" type="submit">Notify me</button></div><p id="subMsg" aria-live="polite"></p></form>
 <section class="info">
 <h2>Formulas</h2>
 <ul><li>LVOT area = π × (LVOT diameter ÷ 2)²</li><li>Stroke volume = LVOT area × LVOT VTI</li><li><code>AVA = LVOT area × LVOT VTI ÷ AV VTI</code></li><li>Dimensionless index = LVOT VTI ÷ AV VTI. This avoids the LVOT diameter, which is the largest source of error.</li><li>Hakki (cath): <code>AVA ≈ CO ÷ √gradient</code>, with CO in L/min.</li></ul>
@@ -38,7 +39,7 @@
 <ul><li>LVOT diameter is squared, so a 1 mm error changes the area by about 10%.</li><li>Measure the LVOT diameter and the LVOT VTI at the same site, and align the Doppler beam with the flow.</li><li>Atrial fibrillation: average several beats. Significant aortic regurgitation or a very small valve can distort the result.</li></ul>
 <h2>Related calculators</h2><div class="more"><a href="/calculators/mitral-valve-area/">Mitral valve area</a><a href="/calculators/bsa-ci/">BSA, cardiac index and stroke volume</a><a href="/calculators/svr/">SVR</a></div>
 </section>
-<p class="disc">For education only. These calculators are not a substitute for clinical judgment, institutional protocols or the product labeling of any device. Values are computed in your browser; nothing you enter is sent or stored.</p>
+<p class="disc">For education only. These calculators are not a substitute for clinical judgment, institutional protocols or the product labeling of any device. Values are computed in your browser and are not stored or sent, unless you click Open the simulator, which passes them to the simulator in the page address. We count anonymous page views (page and referring site only; no cookies, no values).</p>
 </main>
 <footer>© 2026 Paul Frank MD · <a href="/">Hemodynamics Simulator</a> · <a href="/calculators/">Calculators</a></footer>
 <script src="/calculators/calc.js"></script>

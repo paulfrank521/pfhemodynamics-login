@@ -5,6 +5,38 @@ var $=function(s){return document.querySelector(s)};
 var $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
 var isNum=function(x){return typeof x==='number'&&isFinite(x)};
 Calc.isNum=isNum;
+var SB='https://sdvxlrqszkbnkhwunqxu.supabase.co',KEY='sb_publishable_3C5mEBZhaQUIoxirgioqEg_phDH4_3R';
+function rpc(fn,body,keep){return fetch(SB+'/rest/v1/rpc/'+fn,{method:'POST',headers:{'apikey':KEY,'Content-Type':'application/json'},body:JSON.stringify(body),keepalive:!!keep})}
+var slug=(location.pathname.match(/^\/calculators\/([^\/]+)\//)||[])[1]||(/^\/calculators\/?$/.test(location.pathname)?'hub':'');
+var live=/(^|\.)pfhemodynamics\.com$/.test(location.hostname)||window.CALC_TRACK_ANYWHERE;
+/* anonymous usage counts only: event, page, referrer host. No cookies, no IDs, never the values entered. */
+function track(ev,meta){
+  try{
+    if(!live||!slug||navigator.doNotTrack==='1')return;
+    var ref='';try{ref=document.referrer?new URL(document.referrer).hostname:''}catch(e){}
+    if(ref===location.hostname)ref='';
+    rpc('calc_event',{p_ev:ev,p_page:slug,p_ref:ref,p_meta:meta||null},true).catch(function(){});
+  }catch(e){}
+}
+Calc.track=track;
+track('view');
+(function(){
+  var form=$('#sub');if(!form)return;
+  var msg=$('#subMsg'),btn=form.querySelector('button'),busy=false;
+  form.addEventListener('submit',function(e){
+    e.preventDefault();if(busy)return;
+    var em=$('#subEmail').value.trim();
+    if(!em){msg.className='err';msg.textContent='Enter your email address.';return}
+    busy=true;btn.disabled=true;msg.className='';msg.textContent='Sending\u2026';
+    rpc('calc_subscribe',{p_email:em,p_source:slug,p_hp:$('#subHp').value},false).then(function(r){
+      return r.json().catch(function(){return{}}).then(function(j){
+        if(r.ok){msg.className='ok';msg.textContent='Thanks, you are on the list.';$('#subEmail').value='';}
+        else{msg.className='err';msg.textContent=(j&&j.message)||'Something went wrong. Please try again.'}
+      });
+    }).catch(function(){msg.className='err';msg.textContent='Could not reach the server. Please try again.'}).then(function(){busy=false;btn.disabled=false});
+  });
+})();
+(function(){var sb=$('#simBtn');if(sb)sb.addEventListener('click',function(){track('cta',{sim:sb.href.indexOf('sim=1')>-1})})})();
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
 function fx(x,d){return isNum(x)?x.toFixed(d==null?1:d):'—'}
 Calc.bsa=function(ht,wt){return(isNum(ht)&&isNum(wt)&&ht>0&&wt>0)?Math.sqrt(ht*wt/3600):NaN};
@@ -39,7 +71,7 @@ function chip(r){
   return'<span class="chip ok">Normal</span>';
 }
 Calc.init=function(cfg){
-  var out=$('#out'),msg=$('#msg'),cta=$('#ctaDyn'),timer=null,last=null;
+  var out=$('#out'),msg=$('#msg'),cta=$('#ctaDyn'),timer=null,last=null,used=false;
   function render(){
     var v=Calc.read(),r=cfg.compute(v)||{};
     last=r;
@@ -47,6 +79,7 @@ Calc.init=function(cfg){
       out.innerHTML='<p class="empty">'+esc(r.need||'Enter the values above to see results.')+'</p>';
       msg.innerHTML='';cta.textContent='';simLink(null);return;
     }
+    if(!used){used=true;track('use')}
     var h='';
     r.rows.forEach(function(x){
       var nt=normTxt(x);

@@ -27,6 +27,7 @@
 </section>
 <section class="card" aria-live="polite"><h2>Results</h2><div id="out"></div><p id="msg"></p><div class="acts"><button class="btn" id="copy" type="button">Copy results</button></div></section>
 <section class="cta"><div><h2>Practise a post-infarct VSD with an oximetry run</h2><p id="ctaDyn"></p><p>The simulator models left-to-right shunting, systemic output and how afterload, ventilation and mechanical support change Qp:Qs.</p></div><a class="btn pri" id="simBtn" href="/?utm_source=calculators&amp;utm_medium=qp-qs&amp;utm_campaign=sim_cta&amp;from=qp-qs" data-href="/?utm_source=calculators&amp;utm_medium=qp-qs&amp;utm_campaign=sim_cta&amp;from=qp-qs">Open the simulator</a></section>
+<form class="card sub" id="sub" novalidate><h2>Get new calculators and cases</h2><p>Occasional email when new calculators and simulator cases are added. No spam.</p><div class="subrow"><input type="email" id="subEmail" placeholder="you@hospital.org" autocomplete="email" aria-label="Email address"><input type="text" id="subHp" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="btn pri" type="submit">Notify me</button></div><p id="subMsg" aria-live="polite"></p></form>
 <section class="info">
 <h2>Formulas</h2>
 <ul><li><code>Qp:Qs = (SaO₂ − SmvO₂) ÷ (SpvO₂ − SpaO₂)</code></li><li>Mixed venous saturation for an atrial-level shunt (Flamm): <code>(3 × SVC + IVC) ÷ 4</code></li><li>Left-to-right shunt fraction = (Qp − Qs) ÷ Qp = 1 − 1 ÷ (Qp:Qs)</li></ul><p>Saturations replace O₂ contents because the hemoglobin and the 1.34 factor cancel in the ratio. Dissolved oxygen is ignored, which is accurate on room air but less so at high FiO₂.</p>
@@ -38,7 +39,7 @@
 <ul><li>Small sampling errors in saturation make big changes in the ratio, especially with a small arteriovenous difference.</li><li>Samples should be taken close together in time, at steady state, and on stable FiO₂.</li><li>With bidirectional shunting the ratio reports only the net direction.</li></ul>
 <h2>Related calculators</h2><div class="more"><a href="/calculators/fick-cardiac-output/">Fick cardiac output</a><a href="/calculators/pvr/">PVR</a><a href="/calculators/oxygen-delivery/">Oxygen delivery</a></div>
 </section>
-<p class="disc">For education only. These calculators are not a substitute for clinical judgment, institutional protocols or the product labeling of any device. Values are computed in your browser; nothing you enter is sent or stored.</p>
+<p class="disc">For education only. These calculators are not a substitute for clinical judgment, institutional protocols or the product labeling of any device. Values are computed in your browser and are not stored or sent, unless you click Open the simulator, which passes them to the simulator in the page address. We count anonymous page views (page and referring site only; no cookies, no values).</p>
 </main>
 <footer>© 2026 Paul Frank MD · <a href="/">Hemodynamics Simulator</a> · <a href="/calculators/">Calculators</a></footer>
 <script src="/calculators/calc.js"></script>
