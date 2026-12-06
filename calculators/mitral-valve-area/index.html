@@ -26,7 +26,7 @@
 <div class="acts"><button class="btn" id="clear" type="button">Clear</button></div>
 </section>
 <section class="card" aria-live="polite"><h2>Results</h2><div id="out"></div><p id="msg"></p><div class="acts"><button class="btn" id="copy" type="button">Copy results</button></div></section>
-<section class="cta"><div><h2>Practise mitral stenosis cases</h2><p id="ctaDyn"></p><p>In the simulator, heart rate, atrial fibrillation, volume and pulmonary vasodilators change the transmitral gradient, wedge pressure and oxygenation.</p></div><a class="btn pri" href="/?utm_source=calculators&amp;utm_medium=mitral-valve-area&amp;utm_campaign=sim_cta">Open the simulator</a></section>
+<section class="cta"><div><h2>Practise mitral stenosis cases</h2><p id="ctaDyn"></p><p>In the simulator, heart rate, atrial fibrillation, volume and pulmonary vasodilators change the transmitral gradient, wedge pressure and oxygenation.</p></div><a class="btn pri" id="simBtn" href="/?utm_source=calculators&amp;utm_medium=mitral-valve-area&amp;utm_campaign=sim_cta&amp;from=mitral-valve-area" data-href="/?utm_source=calculators&amp;utm_medium=mitral-valve-area&amp;utm_campaign=sim_cta&amp;from=mitral-valve-area">Open the simulator</a></section>
 <section class="info">
 <h2>Formulas</h2>
 <ul><li><code>MVA = 220 ÷ PHT</code> (cm², PHT in ms)</li><li>PHT is the time for the peak E-wave pressure gradient to fall by half. Pressure falls to half when velocity falls to 70% of its peak.</li><li>Hakki: <code>MVA ≈ CO ÷ √mean gradient</code>, with CO in L/min. It works best at heart rates 60–100.</li></ul>
@@ -49,7 +49,7 @@ Calc.init({compute:function(v){
   if(hasP){var a=220/v.pht;rows.push({label:'Mitral valve area (PHT)',sub:'220 ÷ PHT',val:a,unit:'cm²',dec:2,flag:flag(a),primary:true,normTxt:'4.0–6.0'});if(a<=1.5)cta='Mitral stenosis is poorly tolerated with fast rates and atrial fibrillation. The simulator has mitral stenosis cases, including pregnancy and the nitric oxide trap.'}
   if(hasC){var h=v.co/Math.sqrt(v.mg);rows.push({label:'Mitral valve area (Hakki, cath)',sub:'CO ÷ √gradient',val:h,unit:'cm²',dec:2,flag:flag(h),primary:!hasP,normTxt:'4.0–6.0'});}
   var msg='ACC/AHA 2020 defines severe mitral stenosis as MVA ≤1.5 cm² (PHT ≥150 ms). ASE grades 1.0–1.5 cm² as moderate and ≤1.0 cm² as severe, so state which scheme you use.';
-  return{rows:rows,msg:msg,cta:cta};
+  return{rows:rows,msg:msg,cta:cta,sim:{co:hasC?v.co:null}};
 }});
 </script>
 </body></html>

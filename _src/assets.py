@@ -120,7 +120,7 @@ Calc.init=function(cfg){
     last=r;
     if(!r.rows||!r.rows.length){
       out.innerHTML='<p class="empty">'+esc(r.need||'Enter the values above to see results.')+'</p>';
-      msg.innerHTML='';cta.textContent='';return;
+      msg.innerHTML='';cta.textContent='';simLink(null);return;
     }
     var h='';
     r.rows.forEach(function(x){
@@ -131,7 +131,14 @@ Calc.init=function(cfg){
     out.innerHTML=h;
     msg.innerHTML=r.msg||'';
     cta.textContent=r.cta||'';
+    simLink(r);
     sync();
+  }
+  function simLink(r){
+    var sb=$('#simBtn');if(!sb)return;
+    var s=(r&&r.sim)||{},q=[];
+    Object.keys(s).forEach(function(k){if(isNum(s[k]))q.push(k+'='+(Math.round(s[k]*100)/100))});
+    sb.href=sb.getAttribute('data-href')+(q.length?'&sim=1&'+q.join('&'):'');
   }
   function sync(){
     clearTimeout(timer);

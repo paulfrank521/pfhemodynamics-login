@@ -26,7 +26,7 @@
 <div class="acts"><button class="btn" id="clear" type="button">Clear</button></div>
 </section>
 <section class="card" aria-live="polite"><h2>Results</h2><div id="out"></div><p id="msg"></p><div class="acts"><button class="btn" id="copy" type="button">Copy results</button></div></section>
-<section class="cta"><div><h2>Practise RV failure, PE and pulmonary hypertension</h2><p id="ctaDyn"></p><p>Change ventilator settings, FiO₂, inhaled nitric oxide and inotropes and watch PA pressures, CVP and cardiac output respond.</p></div><a class="btn pri" href="/?utm_source=calculators&amp;utm_medium=pvr&amp;utm_campaign=sim_cta">Open the simulator</a></section>
+<section class="cta"><div><h2>Practise RV failure, PE and pulmonary hypertension</h2><p id="ctaDyn"></p><p>Change ventilator settings, FiO₂, inhaled nitric oxide and inotropes and watch PA pressures, CVP and cardiac output respond.</p></div><a class="btn pri" id="simBtn" href="/?utm_source=calculators&amp;utm_medium=pvr&amp;utm_campaign=sim_cta&amp;from=pvr" data-href="/?utm_source=calculators&amp;utm_medium=pvr&amp;utm_campaign=sim_cta&amp;from=pvr">Open the simulator</a></section>
 <section class="info">
 <h2>Formulas</h2>
 <ul><li><code>PVR (Wood units) = (mPAP − PAWP) ÷ CO</code></li><li><code>PVR (dyn·s·cm⁻⁵) = 80 × (mPAP − PAWP) ÷ CO</code></li><li>Transpulmonary gradient (TPG) = mPAP − PAWP. Diastolic pulmonary gradient (DPG) = dPAP − PAWP.</li><li>PVRI = PVR × BSA = TPG ÷ cardiac index.</li></ul>
@@ -56,7 +56,7 @@ Calc.init({compute:function(v){
   else if(v.paop<=15){msg=wu>2?'<b>Pre-capillary pattern</b> (mPAP >20, PAWP ≤15, PVR >2 WU): pulmonary arterial hypertension, lung disease or chronic thromboembolic disease.':'mPAP >20 with PAWP ≤15 and PVR ≤2 WU: unclassified pulmonary hypertension in the 2022 ESC/ERS scheme (for example high flow).';}
   else{msg=wu>2?'<b>Combined pre- and post-capillary pattern</b> (mPAP >20, PAWP >15, PVR >2 WU).':'<b>Isolated post-capillary pattern</b> (mPAP >20, PAWP >15, PVR ≤2 WU): left heart disease.';}
   if(wu>2)cta='Raised PVR loads the right ventricle. Practise RV failure, pulmonary embolism and inhaled nitric oxide in the simulator.';
-  return{rows:rows,msg:msg,cta:cta};
+  return{rows:rows,msg:msg,cta:cta,sim:{mpap:v.mpap,dpap:v.dpap,paop:v.paop,co:v.co,ci:I(b.bsa)?v.co/b.bsa:null}};
 }});
 </script>
 </body></html>

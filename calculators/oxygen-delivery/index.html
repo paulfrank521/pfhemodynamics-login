@@ -26,7 +26,7 @@
 <div class="acts"><button class="btn" id="clear" type="button">Clear</button></div>
 </section>
 <section class="card" aria-live="polite"><h2>Results</h2><div id="out"></div><p id="msg"></p><div class="acts"><button class="btn" id="copy" type="button">Copy results</button></div></section>
-<section class="cta"><div><h2>Practise restoring oxygen delivery</h2><p id="ctaDyn"></p><p>In the simulator, hemorrhage, anemia, hypoxemia and low output change delivery. Transfuse, change the ventilator, add inotropes or start ECMO and watch SvO₂ and lactate respond.</p></div><a class="btn pri" href="/?utm_source=calculators&amp;utm_medium=oxygen-delivery&amp;utm_campaign=sim_cta">Open the simulator</a></section>
+<section class="cta"><div><h2>Practise restoring oxygen delivery</h2><p id="ctaDyn"></p><p>In the simulator, hemorrhage, anemia, hypoxemia and low output change delivery. Transfuse, change the ventilator, add inotropes or start ECMO and watch SvO₂ and lactate respond.</p></div><a class="btn pri" id="simBtn" href="/?utm_source=calculators&amp;utm_medium=oxygen-delivery&amp;utm_campaign=sim_cta&amp;from=oxygen-delivery" data-href="/?utm_source=calculators&amp;utm_medium=oxygen-delivery&amp;utm_campaign=sim_cta&amp;from=oxygen-delivery">Open the simulator</a></section>
 <section class="info">
 <h2>Formulas</h2>
 <ul><li><code>CaO₂ = 1.34 × Hb × SaO₂ + 0.003 × PaO₂</code> (mL/dL; SaO₂ as a fraction)</li><li><code>DO₂ = CO × CaO₂ × 10</code> (mL/min, CO in L/min). DO₂I = DO₂ ÷ BSA.</li><li><code>VO₂ = CO × (CaO₂ − CvO₂) × 10</code> (Fick). Extraction ratio = VO₂ ÷ DO₂.</li><li>The venous content leaves out the dissolved O₂ term, which is small.</li></ul>
@@ -58,7 +58,7 @@ Calc.init({compute:function(v){
     if(vo2!=null){var er=vo2/d*100;rows.push({label:'Oxygen extraction ratio',val:er,unit:'%',dec:0,range:[22,32]});rows.push({label:'DO₂ : VO₂ ratio',val:d/vo2,unit:'',dec:1,normTxt:'≥5 : 1'});if(er>40)msg='Extraction above about 40% means delivery is falling short of demand. Look for anemia, low flow or hypoxemia, and for lactate or SvO₂ trends.';}
     if(d<900)cta='Low delivery is fixed at the bedside by raising flow, hemoglobin or saturation. Try it on the simulator monitor.';
   }
-  return{rows:rows,msg:msg,cta:cta};
+  return{rows:rows,msg:msg,cta:cta,sim:{hb:v.hb,spo2:v.sao2,svo2:v.svo2,co:v.co,ci:(I(v.co)&&I(b.bsa))?v.co/b.bsa:null}};
 }});
 </script>
 </body></html>

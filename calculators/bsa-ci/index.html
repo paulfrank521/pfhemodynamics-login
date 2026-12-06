@@ -26,7 +26,7 @@
 <div class="acts"><button class="btn" id="clear" type="button">Clear</button></div>
 </section>
 <section class="card" aria-live="polite"><h2>Results</h2><div id="out"></div><p id="msg"></p><div class="acts"><button class="btn" id="copy" type="button">Copy results</button></div></section>
-<section class="cta"><div><h2>Watch indexed flow change in real time</h2><p id="ctaDyn"></p><p>Every case in the simulator starts with a patient, a monitor and a problem. Treat it and watch cardiac index, MAP and SVR respond.</p></div><a class="btn pri" href="/?utm_source=calculators&amp;utm_medium=bsa-ci&amp;utm_campaign=sim_cta">Open the simulator</a></section>
+<section class="cta"><div><h2>Watch indexed flow change in real time</h2><p id="ctaDyn"></p><p>Every case in the simulator starts with a patient, a monitor and a problem. Treat it and watch cardiac index, MAP and SVR respond.</p></div><a class="btn pri" id="simBtn" href="/?utm_source=calculators&amp;utm_medium=bsa-ci&amp;utm_campaign=sim_cta&amp;from=bsa-ci" data-href="/?utm_source=calculators&amp;utm_medium=bsa-ci&amp;utm_campaign=sim_cta&amp;from=bsa-ci">Open the simulator</a></section>
 <section class="info">
 <h2>Formulas</h2>
 <ul><li>BSA (Mosteller) = √(height cm × weight kg ÷ 3600)</li><li>BSA (DuBois) = 0.007184 × weight<sup>0.425</sup> × height<sup>0.725</sup></li><li>Cardiac index = CO ÷ BSA. Stroke volume = CO ÷ heart rate × 1000. SVI = SV ÷ BSA.</li><li>MAP ≈ diastolic + (systolic − diastolic) ÷ 3. Pulse pressure = systolic − diastolic.</li><li>Cardiac power output (W) = MAP × CO ÷ 451.</li></ul>
@@ -60,7 +60,7 @@ Calc.init({compute:function(v){
   if(I(v.sbp)&&I(v.dbp))rows.push({label:'Pulse pressure',val:v.sbp-v.dbp,unit:'mmHg',dec:0,range:[30,50]});
   if(!rows.length)return{need:'Enter height and weight, and any hemodynamic values you have.'};
   if(hasCO&&!I(b.bsa))msg='Add height and weight to get the indexed values.';
-  return{rows:rows,msg:msg};
+  return{rows:rows,msg:msg,sim:{co:hasCO?v.co:null,ci:(hasCO&&I(b.bsa))?v.co/b.bsa:null,hr:v.hr,sbp:v.sbp,dbp:v.dbp,map:map}};
 }});
 </script>
 </body></html>

@@ -63,7 +63,7 @@ Calc.init({compute:function(v){
   }
   rows.push({label:'MAP used',val:map,unit:'mmHg',dec:0});
   var cta=svr<800?'Low SVR is the hallmark of vasoplegia and septic shock. Practise treating it on a live bedside monitor.':svr>1200?'High SVR with low flow: practise afterload reduction and vasodilator titration in the simulator.':'';
-  return{rows:rows,cta:cta};
+  return{rows:rows,cta:cta,sim:{map:map,cvp:v.cvp,co:v.co,ci:I(b.bsa)?v.co/b.bsa:null}};
 }});
 """,
  cta_h='Practise vasoplegia, septic shock and afterload management',
@@ -101,7 +101,7 @@ Calc.init({compute:function(v){
   else if(v.paop<=15){msg=wu>2?'<b>Pre-capillary pattern</b> (mPAP >20, PAWP ≤15, PVR >2 WU): pulmonary arterial hypertension, lung disease or chronic thromboembolic disease.':'mPAP >20 with PAWP ≤15 and PVR ≤2 WU: unclassified pulmonary hypertension in the 2022 ESC/ERS scheme (for example high flow).';}
   else{msg=wu>2?'<b>Combined pre- and post-capillary pattern</b> (mPAP >20, PAWP >15, PVR >2 WU).':'<b>Isolated post-capillary pattern</b> (mPAP >20, PAWP >15, PVR ≤2 WU): left heart disease.';}
   if(wu>2)cta='Raised PVR loads the right ventricle. Practise RV failure, pulmonary embolism and inhaled nitric oxide in the simulator.';
-  return{rows:rows,msg:msg,cta:cta};
+  return{rows:rows,msg:msg,cta:cta,sim:{mpap:v.mpap,dpap:v.dpap,paop:v.paop,co:v.co,ci:I(b.bsa)?v.co/b.bsa:null}};
 }});
 """,
  cta_h='Practise RV failure, PE and pulmonary hypertension',
@@ -150,7 +150,7 @@ Calc.init({compute:function(v){
   rows.push({label:'VO₂ used',val:vo2,unit:'mL/min',dec:0,sub:src});
   if(I(b.bsa))rows.push({label:'BSA (Mosteller)',val:b.bsa,unit:'m²',dec:2});
   var msg=src.indexOf('assumed')===0?'Assumed VO₂ can differ from true consumption by 25% or more, especially in critical illness, fever or sedation, and it carries straight into cardiac output.':'';
-  return{rows:rows,msg:msg};
+  return{rows:rows,msg:msg,sim:{co:co,ci:I(b.bsa)?co/b.bsa:null,hb:v.hb,spo2:v.sao2,svo2:v.svo2}};
 }});
 """,
  cta_h='See how cardiac output, SvO₂ and oxygen delivery move together',
@@ -195,7 +195,7 @@ Calc.init({compute:function(v){
   if(I(v.qs)&&v.qs>0){rows.push({label:'Pulmonary flow (Qp)',val:q*v.qs,unit:'L/min',dec:2});rows.push({label:'Net shunt flow (Qp − Qs)',val:q*v.qs-v.qs,unit:'L/min',dec:2});}
   var msg='A ratio of 1.5 or more is the usual threshold for a hemodynamically significant left-to-right shunt (for example atrial septal defect closure when the right heart is volume loaded). Values near 1.0 are within measurement error of no shunt.';
   var cta=q>=1.5?'Shunt physiology is hard to learn from numbers alone. The simulator has post-infarct VSD cases with an oximetry run.':'';
-  return{rows:rows,msg:msg,cta:cta};
+  return{rows:rows,msg:msg,cta:cta,sim:{spo2:v.sao2,svo2:mv,co:I(v.qs)?v.qs:null}};
 }});
 """,
  cta_h='Practise a post-infarct VSD with an oximetry run',
@@ -249,7 +249,7 @@ Calc.init({compute:function(v){
     if(ava<=1)cta='Severe aortic stenosis tolerates tachycardia, vasodilation and loss of sinus rhythm badly. Practise it in the simulator.';
   }
   if(hasCath)rows.push({label:'Aortic valve area (Hakki, cath)',sub:'CO ÷ √gradient',val:v.co/Math.sqrt(v.grad),unit:'cm²',dec:2,flag:v.co/Math.sqrt(v.grad)<=1?{t:'Severe range',c:'bad'}:{t:'Not severe',c:'ok'}});
-  return{rows:rows,msg:m.join(' '),cta:cta};
+  return{rows:rows,msg:m.join(' '),cta:cta,sim:{co:hasCath?v.co:null}};
 }});
 """,
  cta_h='Practise severe aortic stenosis',
@@ -280,7 +280,7 @@ Calc.init({compute:function(v){
   if(hasP){var a=220/v.pht;rows.push({label:'Mitral valve area (PHT)',sub:'220 ÷ PHT',val:a,unit:'cm²',dec:2,flag:flag(a),primary:true,normTxt:'4.0–6.0'});if(a<=1.5)cta='Mitral stenosis is poorly tolerated with fast rates and atrial fibrillation. The simulator has mitral stenosis cases, including pregnancy and the nitric oxide trap.'}
   if(hasC){var h=v.co/Math.sqrt(v.mg);rows.push({label:'Mitral valve area (Hakki, cath)',sub:'CO ÷ √gradient',val:h,unit:'cm²',dec:2,flag:flag(h),primary:!hasP,normTxt:'4.0–6.0'});}
   var msg='ACC/AHA 2020 defines severe mitral stenosis as MVA ≤1.5 cm² (PHT ≥150 ms). ASE grades 1.0–1.5 cm² as moderate and ≤1.0 cm² as severe, so state which scheme you use.';
-  return{rows:rows,msg:msg,cta:cta};
+  return{rows:rows,msg:msg,cta:cta,sim:{co:hasC?v.co:null}};
 }});
 """,
  cta_h='Practise mitral stenosis cases',
@@ -322,7 +322,7 @@ Calc.init({compute:function(v){
     if(vo2!=null){var er=vo2/d*100;rows.push({label:'Oxygen extraction ratio',val:er,unit:'%',dec:0,range:[22,32]});rows.push({label:'DO₂ : VO₂ ratio',val:d/vo2,unit:'',dec:1,normTxt:'≥5 : 1'});if(er>40)msg='Extraction above about 40% means delivery is falling short of demand. Look for anemia, low flow or hypoxemia, and for lactate or SvO₂ trends.';}
     if(d<900)cta='Low delivery is fixed at the bedside by raising flow, hemoglobin or saturation. Try it on the simulator monitor.';
   }
-  return{rows:rows,msg:msg,cta:cta};
+  return{rows:rows,msg:msg,cta:cta,sim:{hb:v.hb,spo2:v.sao2,svo2:v.svo2,co:v.co,ci:(I(v.co)&&I(b.bsa))?v.co/b.bsa:null}};
 }});
 """,
  cta_h='Practise restoring oxygen delivery',
@@ -368,7 +368,7 @@ Calc.init({compute:function(v){
   if(I(v.sbp)&&I(v.dbp))rows.push({label:'Pulse pressure',val:v.sbp-v.dbp,unit:'mmHg',dec:0,range:[30,50]});
   if(!rows.length)return{need:'Enter height and weight, and any hemodynamic values you have.'};
   if(hasCO&&!I(b.bsa))msg='Add height and weight to get the indexed values.';
-  return{rows:rows,msg:msg};
+  return{rows:rows,msg:msg,sim:{co:hasCO?v.co:null,ci:(hasCO&&I(b.bsa))?v.co/b.bsa:null,hr:v.hr,sbp:v.sbp,dbp:v.dbp,map:map}};
 }});
 """,
  cta_h='Watch indexed flow change in real time',
@@ -388,7 +388,7 @@ DISC = ('For education only. These calculators are not a substitute for clinical
 
 
 def cta_url(slug):
-    return '/?utm_source=calculators&amp;utm_medium=%s&amp;utm_campaign=sim_cta' % slug
+    return '/?utm_source=calculators&amp;utm_medium=%s&amp;utm_campaign=sim_cta&amp;from=%s' % (slug, slug)
 
 
 def head(title, desc, path, extra_ld=''):
@@ -436,7 +436,7 @@ def build_page(p):
     h += ('<section class="card" aria-live="polite"><h2>Results</h2><div id="out"></div><p id="msg"></p>'
           '<div class="acts"><button class="btn" id="copy" type="button">Copy results</button></div></section>\n')
     h += ('<section class="cta"><div><h2>%s</h2><p id="ctaDyn"></p><p>%s</p></div>'
-          '<a class="btn pri" href="%s">Open the simulator</a></section>\n' % (p['cta_h'], p['cta_t'], cta_url(p['slug'])))
+          '<a class="btn pri" id="simBtn" href="%s" data-href="%s">Open the simulator</a></section>\n' % (p['cta_h'], p['cta_t'], cta_url(p['slug']), cta_url(p['slug'])))
     h += '<section class="info">\n'
     for t, body in p['info']:
         h += '<h2>%s</h2>\n%s\n' % (t, body)

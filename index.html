@@ -123,6 +123,17 @@ body.signup #su:hover{filter:brightness(1.1)}
 const sb = supabase.createClient('https://sdvxlrqszkbnkhwunqxu.supabase.co',
   'sb_publishable_3C5mEBZhaQUIoxirgioqEg_phDH4_3R');
 const $ = id => document.getElementById(id);
+/* Free calculators send their values here (?sim=1&from=svr&map=62&...). Stored for the simulator, which loads them as a custom case after login. */
+(function(){try{
+  const p = new URLSearchParams(location.search);
+  if (p.get('sim') === '1') {
+    const v = {};
+    ['hr','sbp','dbp','map','cvp','ci','co','mpap','dpap','paop','spo2','svo2','hb'].forEach(k => { const x = p.get(k); if (x != null && /^-?\d*\.?\d+$/.test(x)) v[k] = parseFloat(x); });
+    localStorage.setItem('hs_custom', JSON.stringify({t: Date.now(), from: String(p.get('from') || '').slice(0, 40), v}));
+    history.replaceState(null, '', location.pathname);
+  }
+  if (localStorage.getItem('hs_custom')) { const s = document.querySelector('.sub'); if (s) s.textContent = 'Log in or create a free account to open your custom case.'; }
+}catch(e){}})();
 let signingUp = false, suBusy = false;
 let animating = true;
 async function load(){
