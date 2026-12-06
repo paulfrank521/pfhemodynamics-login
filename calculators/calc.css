@@ -129,3 +129,7 @@ input,select{background-color:#050e13;border-color:#25494d;height:42px;padding-t
 .cta{background:linear-gradient(135deg,#0d3a35,#0a2438);border-color:#23806a}
 .top{border-bottom-color:#1a3a3d}.brand{font-size:17px}
 @media(max-width:560px){.f .l{font-size:12px}.inp i{font-size:11px}}
+.row{flex-wrap:nowrap;align-items:center}
+.row .n{flex:1;min-width:0}
+.row .v{white-space:nowrap;flex:none}
+@media(max-width:560px){.row .n{font-size:13px}.row .v{font-size:17px}.row.pri .v{font-size:23px}.row .v u{font-size:11px}}

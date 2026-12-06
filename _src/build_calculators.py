@@ -5,6 +5,8 @@ Run from the repo root:  python3 _src/build_calculators.py
 import html, json, os, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from assets import CSS, JS
+import hashlib
+VER = hashlib.md5((CSS + JS).encode()).hexdigest()[:8]  # cache-buster so phones never keep stale CSS/JS
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 OUT = os.path.join(ROOT, 'calculators')
@@ -411,8 +413,8 @@ def head(title, desc, path, extra_ld=''):
             '<meta property="og:type" content="website"><meta property="og:url" content="%(u)s">\n'
             '<meta property="og:title" content="%(t)s"><meta property="og:description" content="%(d)s">\n'
             '<meta name="twitter:card" content="summary">\n'
-            '<link rel="stylesheet" href="/calculators/calc.css">\n%(ld)s</head><body>\n'
-            % dict(t=html.escape(title, True), d=html.escape(desc, True), u=url, ld=extra_ld))
+            '<link rel="stylesheet" href="/calculators/calc.css?v=%(v)s">\n%(ld)s</head><body>\n'
+            % dict(t=html.escape(title, True), d=html.escape(desc, True), u=url, ld=extra_ld, v=VER))
 
 
 def top():
@@ -459,7 +461,7 @@ def build_page(p):
         '<a href="/calculators/%s/">%s</a>' % (s, BY_SLUG[s]['name']) for s in p['related'])
     h += '<p class="disc">%s</p>\n</main>\n' % DISC
     h += foot()
-    h += '<script src="/calculators/calc.js"></script>\n<script>%s</script>\n</body></html>\n' % p['js']
+    h += '<script src="/calculators/calc.js?v=' + VER + '"></script>\n<script>%s</script>\n</body></html>\n' % p['js']
     return h
 
 
@@ -480,7 +482,7 @@ def build_hub():
           '<a class="btn pri" href="%s">Open the simulator</a></section>\n' % (SIM_INTRO, cta_url('hub')))
     h += SUBFORM
     h += '<p class="disc">%s</p>\n</main>\n' % DISC
-    h += foot() + '<script src="/calculators/calc.js"></script>\n</body></html>\n'
+    h += foot() + '<script src="/calculators/calc.js?v=' + VER + '"></script>\n</body></html>\n'
     return h
 
 
