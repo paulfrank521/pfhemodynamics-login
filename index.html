@@ -58,7 +58,7 @@ body.signup #su:hover{filter:brightness(1.1)}
 #ctModal input,#ctModal textarea{font:inherit;font-size:15px;padding:11px 13px;border:1px solid #1d3a3a;border-radius:10px;background:#061015;color:#e8f1f2;width:100%;box-sizing:border-box}
 #ctModal textarea{min-height:130px;resize:vertical}#ctModal .r{display:flex;gap:10px}#ctModal .r button{flex:1;font:inherit;font-size:15px;padding:11px;border-radius:10px;cursor:pointer;border:1px solid #1d3a3a;background:transparent;color:#e8f1f2}
 #ctSend{background:linear-gradient(90deg,#14c99a,#1a8fd9)!important;border:0!important;color:#04121a!important;font-weight:600}#ctSend:disabled{opacity:.6}#ctMsg{font-size:13px;color:#a9c8ca;min-height:1.2em}#ctHp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
-</style>
+#su:disabled{opacity:.6;pointer-events:none}</style>
 </head>
 <body>
 <canvas id="bg"></canvas>
@@ -120,7 +120,7 @@ body.signup #su:hover{filter:brightness(1.1)}
 const sb = supabase.createClient('https://sdvxlrqszkbnkhwunqxu.supabase.co',
   'sb_publishable_3C5mEBZhaQUIoxirgioqEg_phDH4_3R');
 const $ = id => document.getElementById(id);
-let signingUp = false;
+let signingUp = false, suBusy = false;
 let animating = true;
 async function load(){
   $('msg').textContent = 'Loading simulator…';
@@ -153,18 +153,32 @@ $('go').onclick = async () => {
     if (error) { $('msg').textContent = error.message; return; }
     recovering = false; history.replaceState(null, '', location.pathname); document.body.classList.remove('recover'); load(); return;
   }
-  if (signingUp) { signingUp = false; document.body.classList.remove('signup'); $('reg').style.display = 'none'; $('su').textContent = 'Create account'; $('go').textContent = 'Log in'; $('msg').textContent = ''; return; }
+  if (signingUp) { signingUp = false; document.body.classList.remove('signup'); $('reg').style.display = 'none'; $('su').textContent = 'Create account'; $('go').textContent = 'Log in'; $('msg').style.color = ''; $('msg').textContent = ''; return; }
   const {error} = await sb.auth.signInWithPassword({email:$('e').value, password:$('p').value});
   if (error) $('msg').textContent = error.message; else load();
 };
 $('su').onclick = async () => {
   if (!signingUp) { signingUp = true; document.body.classList.add('signup'); $('reg').style.display = 'flex'; $('su').textContent = 'Submit'; $('go').textContent = 'Back to log in'; return; }
   const m = {full_name:$('fn').value.trim(), institution:$('inst').value.trim(), specialty:$('spec').value, training_level:$('lvl').value};
+  $('msg').style.color = '';
   if (!m.full_name || !m.institution || !m.specialty || !m.training_level) { $('msg').textContent = 'Please fill in all fields.'; return; }
-  const {data, error} = await sb.auth.signUp({email:$('e').value, password:$('p').value, options:{data:m, emailRedirectTo: location.origin + location.pathname}});
-  if (error) $('msg').textContent = error.message;
+  const email = $('e').value.trim().toLowerCase();
+  if (!/^[^@\s]+@[^@\s.]+(\.[^@\s.]+)+$/.test(email) || /\.\./.test(email)) { $('msg').textContent = 'Please enter a valid email address (e.g. name@hospital.edu).'; return; }
+  if (suBusy) return;
+  suBusy = true; $('su').disabled = true; $('su').textContent = 'Submitting…';
+  let data, error;
+  try { ({data, error} = await sb.auth.signUp({email, password:$('p').value, options:{data:m, emailRedirectTo: location.origin + location.pathname}})); }
+  catch (x) { error = x; }
+  suBusy = false; $('su').disabled = false; $('su').textContent = 'Submit';
+  const ok = t => { $('msg').style.color = '#7ee0a0'; $('msg').textContent = t; };
+  if (error) {
+    const c = error.code || '', s = error.status;
+    if (c === 'over_email_send_rate_limit' || s === 429) ok('A confirmation email was already sent to ' + email + '. Check your inbox and spam folder, then log in.');
+    else if (s >= 500) $('msg').textContent = 'We couldn’t send an email to ' + email + '. Please check the address for typos.';
+    else $('msg').textContent = error.message;
+  }
   else if (data.session) load();
-  else $('msg').textContent = 'Check your email to confirm, then log in.';
+  else ok('Check your email (' + email + ') to confirm, then log in. Look in spam if it doesn’t arrive.');
 };
 
 /* Background: scrolling ECG, arterial line and CVP traces */
