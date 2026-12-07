@@ -16,7 +16,7 @@
 .wf .tabs{display:flex;gap:6px;margin:0 0 10px}
 .wf .tab{flex:1;padding:9px 12px;border-radius:10px;border:1px solid #25494d;background:#08141a;color:var(--mut2);font:600 14px/1.2 inherit;cursor:pointer}
 .wf .tab.on{background:linear-gradient(135deg,#0f3b34,#0c2b3d);border-color:#23806a;color:#fff}
-.wf canvas{display:block;width:100%;height:230px;border-radius:12px;border:1px solid #1f4448}
+.wf canvas{display:block;width:100%;height:300px;border-radius:12px;border:1px solid #1f4448}
 .wf .qhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 8px;font-weight:650;font-size:14px;flex-wrap:wrap}
 .wf .score{display:flex;gap:14px;font-size:12.5px;color:var(--mut);align-items:center}
 .wf .score b{color:#fff;font-size:15px;margin-left:4px}
@@ -40,7 +40,7 @@
 .wf #ltitle{margin:12px 0 0;font-size:18px}
 .wf #lline{font-size:12.5px;font-weight:650}
 .wf #ltell{color:var(--mut2);font-weight:600}
-@media(max-width:560px){.wf #opts{grid-template-columns:1fr}.wf canvas{height:200px}.wf .score{width:100%;justify-content:space-between}}
+@media(max-width:560px){.wf #opts{grid-template-columns:1fr}.wf canvas{height:250px}.wf .score{width:100%;justify-content:space-between}}
 </style>
 </head><body>
 <header class="top"><a class="brand" href="/">PF <b>Hemodynamics</b></a><nav><a href="/waveforms/">Waveform trainer</a><a href="/calculators/">All calculators</a></nav></header>
@@ -176,13 +176,14 @@ var W=[
  tell:'Giant systolic wave that erases the x descent.',
  why:'A large systolic CV (or giant v) wave fuses with the c wave and erases the x descent. The trace can look like a ventricular pressure tracing. Mean CVP is raised and the y descent is steep.',
  ann:[[.48,'Giant CV wave',-1],[.84,'Steep y',1]]},
-{id:'cvp_cannon',grp:'cvp',name:'Cannon a waves',hr:48,y:[0,35,5],
- fn:function(p,b){var pa=(.12+(b*.27)%.9),am=3.5+17*g(pa,.30,.14);
-   return 5+3*ag(p,.62,.07,.06)-1.5*g(p,.84,.05)+am*ag(p,pa,.025,.03)},
+{id:'cvp_cannon',grp:'cvp',name:'Cannon a waves',hr:48,y:[0,35,5],dissoc:true,Pa:.67,
+ fn:function(p,b,t,w){var v=5+3*ag(p,.62,.07,.06)-1.5*g(p,.84,.05),k0=Math.floor(t/w.Pa),k,ta,bk,pk,am;
+   for(k=k0-1;k<=k0+1;k++){ta=k*w.Pa;bk=locate(w,ta);pk=(ta-w._s[bk])/(w._s[bk+1]-w._s[bk]);am=3.5+17*g(pk,.30,.14);v+=am*ag(t-(ta+.08),0,.025,.035)}
+   return v},
  tell:'Intermittent giant a waves that vary in timing.',
  why:'Giant a waves appear when the atrium contracts against a closed tricuspid valve. Seen with complete heart block, junctional rhythm, ventricular pacing without atrial sensing and ventricular tachycardia. Because atria and ventricles beat independently, the timing and size of the a waves varies from beat to beat.',
  ann:[]},
-{id:'cvp_af',grp:'cvp',name:'Atrial fibrillation',hr:100,y:[0,20,5],irr:true,
+{id:'cvp_af',grp:'cvp',name:'Atrial fibrillation',hr:100,y:[0,20,5],irr:true,noP:true,
  fn:function(p,b,t){return 6-3*g(p,.30,.05)+2.5*ag(p,.55,.09,.08)-1.5*g(p,.75,.05)+.5*Math.sin(TAU*9*t)+.4*Math.sin(TAU*13.1*t+1)},
  tell:'Irregular rhythm, no a wave, fibrillatory baseline.',
  why:'There is no a wave, because the atrium no longer contracts effectively. The x descent is prominent, the baseline is fibrillatory and the rhythm is irregularly irregular.',
@@ -216,12 +217,12 @@ var W=[
  tell:'Rapid rise, no notch, drops to near zero in diastole.',
  why:'A rapid systolic upstroke with no dicrotic notch, then a fall to a diastolic pressure near zero that rises gradually during filling. The diastolic is much lower than the PA diastolic. This is how you know the catheter tip is still in the RV during insertion.',
  ann:[[.18,'Systolic ~25',-1],[.5,'Diastolic ~2',1],[.93,'a wave',-1]]},
-{id:'pcwp_normal',grp:'pa',name:'Normal wedge (PAOP)',hr:72,y:[0,30,5],
+{id:'pcwp_normal',grp:'pa',q:.08,name:'Normal wedge (PAOP)',hr:72,y:[0,30,5],
  fn:function(p){return 9+3*ag(p,.20,.035,.04)-1.5*g(p,.42,.05)+4*ag(p,.66,.07,.06)-2*g(p,.88,.05)},
  tell:'Mean ~10 with small a and v waves, later than CVP.',
  why:'Mean 6 to 12 mmHg with small a and v waves. They occur later in the cardiac cycle than the CVP waves because of transmission across the pulmonary vasculature. Measure at end-expiration.',
  ann:[[.20,'a',-1],[.66,'v',-1]]},
-{id:'pcwp_mr',grp:'pa',name:'Mitral regurgitation (wedge)',hr:78,y:[0,50,10],
+{id:'pcwp_mr',grp:'pa',q:.08,name:'Mitral regurgitation (wedge)',hr:78,y:[0,50,10],
  fn:function(p){return 12+3*ag(p,.20,.035,.04)+22*ag(p,.52,.10,.09)-4*g(p,.88,.05)},
  tell:'Giant v waves in the wedge trace.',
  why:'Tall v waves from regurgitant flow into the left atrium, taller than the a wave. A mean wedge may overstate left ventricular preload, so read the end-diastolic wave instead. Giant v waves also occur with a ventricular septal defect or a stiff, non-compliant left atrium.',
@@ -229,41 +230,73 @@ var W=[
 ];
 var LINE={art:'Arterial line',cvp:'Central venous pressure',pa:'Pulmonary artery catheter'};
 var COL={art:'#ff6b6b',cvp:'#5aa9ff',pa:'#f3d34f'};
-var BYID={};W.forEach(function(w){BYID[w.id]=w;w._s=[0]});
+var BYID={};W.forEach(function(w){if(w.q==null)w.q=(w.grp==='cvp'?.19:0);BYID[w.id]=w;w._s=[0]});
 /* beat clock: start time of each beat; AF is irregular */
 function rr(w,b){var T=60/w.hr;return w.irr?T*(.55+.9*rnd(b+3)):T}
 function ensure(w,t){var s=w._s;while(s[s.length-1]<=t+3){s.push(s[s.length-1]+rr(w,s.length-1))}}
 function locate(w,t){ensure(w,t);var s=w._s,lo=0,hi=s.length-1;while(hi-lo>1){var m=(lo+hi)>>1;if(s[m]<=t)lo=m;else hi=m}return lo}
-function val(w,t){var b=locate(w,t),s=w._s,p=(t-s[b])/(s[b+1]-s[b]);return w.fn(p,b,t)}
+function val(w,t){var b=locate(w,t),s=w._s,p=(t-s[b])/(s[b+1]-s[b]);return w.fn(p,b,t,w)}
 function bg(){var c=getComputedStyle(document.documentElement);return{ink:(c.getPropertyValue('--mut')||'#8da').trim()||'#8da'}}
-/* drawing */
-function draw(cv,w,t1,span,ann){
+/* ECG (lead II style), synthesised from the beat clock; R wave sits at w.q of the beat */
+function ecg(w,t){
+  var s=w._s,b=locate(w,t),v=0,k,i;
+  for(k=Math.max(0,b-2);k<=b+2;k++){
+    var rr=s[k+1]-s[k],R=s[k]+(w.q||0)*rr,d=t-R;
+    if(!w.noP&&!w.dissoc)v+=.13*g(d,-.16,.035);
+    v+=-.09*g(d,-.014,.007)+1*g(d,0,.011)-.2*g(d,.017,.009)+.3*g(d,.10+.18*Math.sqrt(rr),.05);
+  }
+  if(w.dissoc){var k0=Math.floor(t/w.Pa);for(i=k0-1;i<=k0+1;i++)v+=.13*g(t-i*w.Pa,0,.035)}
+  if(w.noP)v+=.035*Math.sin(TAU*8.7*t)+.03*Math.sin(TAU*12.3*t+2);
+  return v;
+}
+var TRK={pa:null};
+/* opts: {sweep:true} overwrites left to right with a gap, like a monitor; {ann:true} labels one beat */
+function draw(cv,w,t1,span,opts){
+  opts=opts||{};
   var dpr=Math.min(window.devicePixelRatio||1,2),cw=cv.clientWidth,ch=cv.clientHeight;
   if(cv.width!==Math.round(cw*dpr)||cv.height!==Math.round(ch*dpr)){cv.width=Math.round(cw*dpr);cv.height=Math.round(ch*dpr)}
   var x=cv.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,cw,ch);
-  var L=34,R=8,T=10,B=10,pw=cw-L-R,ph=ch-T-B,y0=w.y[0],y1=w.y[1],st=w.y[2];
-  function X(t){return L+(t-(t1-span))/span*pw}
-  function Y(v){return T+ph-(v-y0)/(y1-y0)*ph}
+  var L=34,R=8,T=8,B=8,pw=cw-L-R,eh=Math.round((ch-T-B)*.27),gap=10,pT=T+eh+gap,ph=ch-pT-B,y0=w.y[0],y1=w.y[1],st=w.y[2];
+  function Y(v){return pT+ph-(v-y0)/(y1-y0)*ph}
+  function YE(v){return T+eh-(v+.45)/1.75*eh}
   x.fillStyle='#050d12';x.fillRect(0,0,cw,ch);
   x.font='11px system-ui,sans-serif';x.textBaseline='middle';x.textAlign='right';
   for(var v=y0;v<=y1;v+=st){var yy=Math.round(Y(v))+.5;
     x.strokeStyle='rgba(120,170,180,.16)';x.lineWidth=1;x.beginPath();x.moveTo(L,yy);x.lineTo(L+pw,yy);x.stroke();
     x.fillStyle='rgba(160,200,208,.7)';x.fillText(v,L-6,yy)}
-  x.strokeStyle='rgba(120,170,180,.07)';
-  for(var s=Math.ceil(t1-span);s<=t1;s++){var xx=Math.round(X(s))+.5;x.beginPath();x.moveTo(xx,T);x.lineTo(xx,T+ph);x.stroke()}
-  x.save();x.beginPath();x.rect(L,T,pw,ph);x.clip();
-  x.strokeStyle=COL[w.grp];x.lineWidth=2.2;x.lineJoin='round';x.shadowColor=COL[w.grp];x.shadowBlur=6;x.beginPath();
-  var n=Math.min(Math.round(pw),700),first=true;
-  for(var i=0;i<=n;i++){var t=t1-span+span*i/n,vv=val(w,t),px=L+pw*i/n,py=Y(vv);
-    if(first){x.moveTo(px,py);first=false}else x.lineTo(px,py)}
-  x.stroke();x.restore();
-  if(ann&&w.ann&&w.ann.length){
+  x.textAlign='left';x.fillStyle='rgba(160,200,208,.7)';x.fillText('ECG',L+4,T+8);
+  x.strokeStyle='rgba(120,170,180,.16)';x.beginPath();x.moveTo(L,Math.round(YE(0))+.5);x.lineTo(L+pw,Math.round(YE(0))+.5);x.stroke();
+  var sweep=!!opts.sweep,base=Math.floor(t1/span)*span,head=(t1-base)/span,gapF=.05;
+  var n=Math.min(Math.round(pw),700);
+  function tAt(f){ /* time shown at horizontal fraction f */
+    if(!sweep)return t1-span+span*f;
+    if(f<=head)return base+span*f;
+    if(f>=head+gapF)return base-span+span*f;
+    return null;
+  }
+  function trace(fn,Yf,color,lw){
+    x.save();x.beginPath();x.rect(L,T,pw,ch-T-B);x.clip();
+    x.strokeStyle=color;x.lineWidth=lw;x.lineJoin='round';x.shadowColor=color;x.shadowBlur=5;
+    x.beginPath();var pen=false,lx=0,ly=0;
+    for(var i=0;i<=n;i++){var f=i/n,t=tAt(f);
+      if(t===null){pen=false;continue}
+      var px=L+pw*f,py=Yf(fn(t));
+      if(!pen){x.moveTo(px,py);pen=true}else x.lineTo(px,py);
+      if(sweep&&f<=head){lx=px;ly=py}
+    }
+    x.stroke();
+    if(sweep){x.shadowBlur=0;x.fillStyle='#fff';x.beginPath();x.arc(lx,ly,2.6,0,TAU);x.fill()}
+    x.restore();
+  }
+  trace(function(t){return ecg(w,t)},YE,'#7be3a1',1.6);
+  trace(function(t){return val(w,t)},Y,COL[w.grp],2.2);
+  if(opts.ann&&w.ann&&w.ann.length&&!sweep){
     var ab=w.ab||2,s0=w._s[ab],sn=w._s[ab+1];
-    x.font='600 11.5px system-ui,sans-serif';x.textAlign='center';
+    x.font='600 11.5px system-ui,sans-serif';x.textAlign='center';x.textBaseline='middle';
     w.ann.forEach(function(a){
       var t=s0+(sn-s0)*a[0];if(t<t1-span||t>t1)return;
-      var px=X(t),py=Y(val(w,t)),dir=a[2]||-1,ly=py+dir*22;
-      ly=Math.max(T+8,Math.min(T+ph-8,ly));
+      var px=L+pw*(t-(t1-span))/span,py=Y(val(w,t)),dir=a[2]||-1,ly=py+dir*22;
+      ly=Math.max(pT+8,Math.min(pT+ph-8,ly));
       x.strokeStyle='rgba(255,255,255,.55)';x.lineWidth=1;x.beginPath();x.moveTo(px,py+dir*3);x.lineTo(px,ly-dir*7);x.stroke();
       x.fillStyle='#e7f3f1';x.fillText(a[1],Math.max(L+30,Math.min(L+pw-30,px)),ly);
       x.fillStyle=COL[w.grp];x.beginPath();x.arc(px,py,3,0,TAU);x.fill();
@@ -282,7 +315,7 @@ function nextQ(){
   var pl=pool(),w,k=0;do{w=pl[Math.floor(Math.random()*pl.length)];k++}while(state.q&&w===state.q.w&&k<10);
   var same=W.filter(function(x){return x.grp===w.grp&&x!==w});
   var opts=shuffle([w].concat(shuffle(same).slice(0,3)));
-  state.q={w:w,opts:opts,done:false,t0:performance.now(),off:2+Math.random()*20};
+  state.q={w:w,opts:opts,done:false,t0:performance.now(),off:10+Math.random()*20};
   w._s=[0];
   renderQ();
 }
@@ -294,8 +327,9 @@ function renderQ(){
   $('#opts').innerHTML=h;
   $('#res').hidden=true;$('#next').hidden=true;
   scoreUI();
-  if(reduce)draw($('#qcv'),w,q.off+4,5,false);
+  if(reduce){ensure(w,12);draw($('#qcv'),w,12,5,{})}
 }
+function drawAnn(cv,w){ensure(w,12);draw(cv,w,w._s[7],w._s[7]-w._s[1],{ann:true})}
 function answer(i){
   var q=state.q;if(!q||q.done)return;q.done=true;
   var ok=q.opts[i]===q.w,s=state.score;
@@ -306,13 +340,14 @@ function answer(i){
   r.innerHTML='<b class="'+(ok?'g':'r')+'">'+(ok?'Correct':'Not quite')+': '+q.w.name+'</b><p>'+q.w.why+'</p>';
   $('#next').hidden=false;$('#next').focus();
   scoreUI();
-  if(reduce)draw($('#qcv'),q.w,q.off+4,5,true);
+  if(reduce)drawAnn($('#qcv'),q.w);
 }
 function scoreUI(){var s=state.score;$('#sc').textContent=s.r+' / '+s.t;$('#stk').textContent=s.streak;$('#bst').textContent=s.best}
 function frame(){
   if(state.mode==='quiz'&&state.q&&!reduce){
-    var q=state.q,t=q.off+(performance.now()-q.t0)/1000;
-    draw($('#qcv'),q.w,t,5,q.done);
+    var q=state.q;
+    if(q.done){if(!q.frozen){q.frozen=1;drawAnn($('#qcv'),q.w)}}
+    else{var t=q.off+(performance.now()-q.t0)/1000;q.ft=t;draw($('#qcv'),q.w,t,5,{sweep:true})}
   }
   requestAnimationFrame(frame);
 }
@@ -330,7 +365,7 @@ function showLearn(id){
   $('#ltitle').textContent=w.name;$('#lline').textContent=LINE[w.grp];$('#lline').style.color=COL[w.grp];
   $('#ltell').textContent='What to look for: '+w.tell;$('#lwhy').textContent=w.why;
   w._s=[0];ensure(w,12);
-  requestAnimationFrame(function(){draw($('#lcv'),w,w._s[7],w._s[7]-w._s[1],true)});
+  requestAnimationFrame(function(){draw($('#lcv'),w,w._s[7],w._s[7]-w._s[1],{ann:true})});
 }
 function setMode(m){
   state.mode=m;

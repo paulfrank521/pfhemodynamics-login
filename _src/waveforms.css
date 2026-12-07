@@ -1,7 +1,7 @@
 .wf .tabs{display:flex;gap:6px;margin:0 0 10px}
 .wf .tab{flex:1;padding:9px 12px;border-radius:10px;border:1px solid #25494d;background:#08141a;color:var(--mut2);font:600 14px/1.2 inherit;cursor:pointer}
 .wf .tab.on{background:linear-gradient(135deg,#0f3b34,#0c2b3d);border-color:#23806a;color:#fff}
-.wf canvas{display:block;width:100%;height:230px;border-radius:12px;border:1px solid #1f4448}
+.wf canvas{display:block;width:100%;height:300px;border-radius:12px;border:1px solid #1f4448}
 .wf .qhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 8px;font-weight:650;font-size:14px;flex-wrap:wrap}
 .wf .score{display:flex;gap:14px;font-size:12.5px;color:var(--mut);align-items:center}
 .wf .score b{color:#fff;font-size:15px;margin-left:4px}
@@ -25,4 +25,4 @@
 .wf #ltitle{margin:12px 0 0;font-size:18px}
 .wf #lline{font-size:12.5px;font-weight:650}
 .wf #ltell{color:var(--mut2);font-weight:600}
-@media(max-width:560px){.wf #opts{grid-template-columns:1fr}.wf canvas{height:200px}.wf .score{width:100%;justify-content:space-between}}
+@media(max-width:560px){.wf #opts{grid-template-columns:1fr}.wf canvas{height:250px}.wf .score{width:100%;justify-content:space-between}}
