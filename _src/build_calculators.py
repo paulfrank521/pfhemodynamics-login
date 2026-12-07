@@ -419,12 +419,12 @@ def head(title, desc, path, extra_ld=''):
 
 def top():
     return ('<header class="top"><a class="brand" href="/">PF <b>Hemodynamics</b></a>'
-            '<nav><a href="/calculators/">All calculators</a></nav></header>\n')
+            '<nav><a href="/waveforms/">Waveform trainer</a><a href="/calculators/">All calculators</a></nav></header>\n')
 
 
 def foot():
     return ('<footer>© 2026 Paul Frank MD · <a href="/">Hemodynamics Simulator</a> · '
-            '<a href="/calculators/">Calculators</a></footer>\n')
+            '<a href="/calculators/">Calculators</a> · <a href="/waveforms/">Waveform trainer</a></footer>\n')
 
 
 def ld(name, path, desc, crumbs):
@@ -498,7 +498,7 @@ def main():
     write(os.path.join(OUT, 'index.html'), build_hub())
     for p in PAGES:
         write(os.path.join(OUT, p['slug'], 'index.html'), build_page(p))
-    urls = ['/'] + ['/calculators/'] + ['/calculators/%s/' % p['slug'] for p in PAGES]
+    urls = ['/'] + ['/calculators/'] + ['/calculators/%s/' % p['slug'] for p in PAGES] + ['/waveforms/']
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     for u in urls:
         sm += '  <url><loc>%s%s</loc><lastmod>%s</lastmod></url>\n' % (SITE, u, LASTMOD)

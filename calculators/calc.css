@@ -133,3 +133,4 @@ input,select{background-color:#050e13;border-color:#25494d;height:42px;padding-t
 .row .n{flex:1;min-width:0}
 .row .v{white-space:nowrap;flex:none}
 @media(max-width:560px){.row .n{font-size:13px}.row .v{font-size:17px}.row.pri .v{font-size:23px}.row .v u{font-size:11px}}
+.top nav a+a{margin-left:18px}
