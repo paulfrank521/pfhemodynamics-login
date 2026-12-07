@@ -58,7 +58,11 @@ body.signup #su:hover{filter:brightness(1.1)}
 #ctModal input,#ctModal textarea{font:inherit;font-size:15px;padding:11px 13px;border:1px solid #1d3a3a;border-radius:10px;background:#061015;color:#e8f1f2;width:100%;box-sizing:border-box}
 #ctModal textarea{min-height:130px;resize:vertical}#ctModal .r{display:flex;gap:10px}#ctModal .r button{flex:1;font:inherit;font-size:15px;padding:11px;border-radius:10px;cursor:pointer;border:1px solid #1d3a3a;background:transparent;color:#e8f1f2}
 #ctSend{background:linear-gradient(90deg,#14c99a,#1a8fd9)!important;border:0!important;color:#04121a!important;font-weight:600}#ctSend:disabled{opacity:.6}#ctMsg{font-size:13px;color:#a9c8ca;min-height:1.2em}#ctHp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
-#su:disabled{opacity:.6;pointer-events:none}</style>
+#su:disabled{opacity:.6;pointer-events:none}
+.tools{display:flex;gap:10px;border-top:1px solid #16302f;padding-top:14px;margin-top:-2px}
+.tools a{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;font-size:15px;font-weight:600;padding:11px 8px;border-radius:10px;border:1px solid #2a4f53;color:#a9c8ca;background:transparent;transition:background .15s,border-color .15s}
+.tools a:hover{background:#12292d;border-color:#19d3a3;color:#e8f1f2}
+body.recover .tools{display:none}</style>
 </head>
 <body>
 <canvas id="bg"></canvas>
@@ -96,6 +100,7 @@ body.signup #su:hover{filter:brightness(1.1)}
     <button id="su" class="alt">Create account</button>
     <a id="fp" role="button" tabindex="0">Forgot password?</a>
     <div id="msg"></div>
+    <div class="tools"><a class="alt" href="/waveforms/">Waveform tutorial</a><a class="alt" href="/calculators/">Calculators</a></div>
   </div>
   <section class="about">
     <h2>A hemodynamics simulator for the ICU and OR</h2>
