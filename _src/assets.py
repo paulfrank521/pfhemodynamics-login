@@ -152,7 +152,7 @@ var live=/(^|\.)pfhemodynamics\.com$/.test(location.hostname)||window.CALC_TRACK
 /* anonymous usage counts only: event, page, referrer host. No cookies, no IDs, never the values entered. */
 function track(ev,meta){
   try{
-    if(!live||!slug||navigator.doNotTrack==='1')return;
+    if(!live||!slug||navigator.doNotTrack==='1'||localStorage.getItem('hs_notrack')==='1')return;
     var ref='';try{ref=document.referrer?new URL(document.referrer).hostname:''}catch(e){}
     if(ref===location.hostname)ref='';
     rpc('calc_event',{p_ev:ev,p_page:slug,p_ref:ref,p_meta:meta||null},true).catch(function(){});

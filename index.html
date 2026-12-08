@@ -152,6 +152,8 @@ let signingUp = false, suBusy = false;
 let animating = true;
 async function load(){
   $('msg').textContent = 'Loading simulator…';
+  /* mark the owner's browser so the free calculators leave it out of their counts */
+  sb.rpc('is_admin').then(r => { if (r.data === true) localStorage.setItem('hs_notrack', '1'); }).catch(() => {});
   const {data, error} = await sb.storage.from('private').download('simulator.html');
   if (error) { $('msg').textContent = error.message; return; }
   const html = await data.text();
