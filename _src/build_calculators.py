@@ -499,7 +499,7 @@ def main():
     for p in PAGES:
         write(os.path.join(OUT, p['slug'], 'index.html'), build_page(p))
     urls = ['/'] + ['/calculators/'] + ['/calculators/%s/' % p['slug'] for p in PAGES] + ['/waveforms/', '/tee/']
-    LASTMODS = {'/tee/': '2026-12-23'}   # pages changed since LASTMOD
+    LASTMODS = {'/tee/': '2026-12-26'}   # pages changed since LASTMOD
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     for u in urls:
         sm += '  <url><loc>%s%s</loc><lastmod>%s</lastmod></url>\n' % (SITE, u, LASTMODS.get(u, LASTMOD))
