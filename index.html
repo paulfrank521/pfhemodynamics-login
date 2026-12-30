@@ -108,7 +108,7 @@ body.recover .tools{display:none}</style>
     <button id="su" class="alt">Create account</button>
     <a id="fp" role="button" tabindex="0">Forgot password?</a>
     <div id="msg"></div>
-    <div class="tools"><a class="alt wide" href="/tee/">3D TEE simulator</a><a class="alt" href="/waveforms/">Waveform tutorial</a><a class="alt" href="/calculators/">Calculators</a></div>
+    <div class="tools"><a class="alt wide" href="/echo/">3D echo simulator (TEE and TTE)</a><a class="alt" href="/waveforms/">Waveform tutorial</a><a class="alt" href="/calculators/">Calculators</a></div>
   </div>
   <section class="about">
     <div>
@@ -155,7 +155,7 @@ const $ = id => document.getElementById(id);
     localStorage.setItem('hs_custom', JSON.stringify({t: Date.now(), from: String(p.get('from') || '').slice(0, 40), v}));
     history.replaceState(null, '', location.pathname);
   }
-  /* Links from the 3D TEE page (/tee/): ?case=<case type>&look=<variant>. The simulator opens a matching case after login. */
+  /* Links from the 3D echo page (/echo/): ?case=<case type>&look=<variant>. The simulator opens a matching case after login. */
   const id = k => { const x = p.get(k) || ''; return /^[a-z0-9]{2,12}$/.test(x) ? x : ''; };
   if (id('case')) {
     localStorage.setItem('hs_custom', JSON.stringify({t: Date.now(), from: String(p.get('from') || '').slice(0, 40), v: {}, case: id('case'), look: id('look')}));
